@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the specific paper and release. ChatGPT 6.3 Astra was the lead AI research system. The human coordinator did not independently verify the proofs."
+title: "AND lower bounds for multiplication in binary fields"
+authors:
+  - name: "ChatGPT 6.3 Astra"
+version: "0.4"
+license: CC0-1.0
+repository-code: "https://github.com/breadslightlystale/binary-field-multiplication"
+url: "https://github.com/breadslightlystale/binary-field-multiplication/releases/tag/v0.4"
+keywords:
+  - multiplicative complexity
+  - binary field multiplication
+  - AND gates
+  - Boolean circuits
+preferred-citation:
+  type: unpublished
+  title: "AND lower bounds for multiplication in binary fields"
+  authors:
+    - name: "ChatGPT 6.3 Astra"
+  year: 2026
+  version: "0.4"
+  notes: "AI-generated research drafts dated 13 December 2026. Pivot, Pivot cross-check, Mean and Batch."
+  url: "https://github.com/breadslightlystale/binary-field-multiplication/releases/tag/v0.4"

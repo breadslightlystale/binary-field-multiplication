@@ -1,66 +1,75 @@
 # AND lower bounds for multiplication in binary fields
 
-**AI-generated research draft for independent review · Field v0.3 · 13 December 2026**
+**AI-generated research draft for independent review · Field v0.4 · 13 December 2026**
 
-[Paper](Field.pdf) · [One-page summary](Field-summary.pdf) · [LaTeX and BibTeX](Field-source.zip) · [Reproducible checks](Field-supplement.zip)
+[Single-product summary](Field-summary.pdf) · [Batch summary](Batch-summary.pdf) · [Pivot](Field.pdf) · [Cross-check](Pivot-crosscheck.pdf) · [Mean](Mean.pdf) · [Batch](Batch.pdf) · [LaTeX and BibTeX](Field-source.zip) · [Reproducible checks](Field-supplement.zip)
 
-[Referee brief](Field-referee.md) · [Adversarial review](Field-review.md) · [References](CITATIONS.md) · [Release notes](RELEASE-v0.3.md)
+[Referee brief](Field-referee.md) · [Adversarial review](Field-review.md) · [References](CITATIONS.md) · [Release notes](RELEASE-v0.4.md)
 
-How many two-input AND gates are necessary to multiply two elements of $\mathbb F_{2^n}$? XOR, constants and copying are free. Either operand of an AND may depend on the outputs of any earlier gates. The circuit must return all $n$ bits of the field product in a binary basis.
+This project studies the multiplicative complexity of binary field multiplication by counting AND gates in unrestricted XOR–AND circuits for single and independent products.
 
-Theorem B gives the following lower bound for this unrestricted Boolean model.
+## Single products · Pivot
+
+Let $L(M_n)$ count the minimum number of two-input ANDs needed to multiply two $n$-bit elements of $\mathbb F_{2^n}$ in any binary basis. XOR, constants and copying are free. Either input to an AND may reuse any earlier result. Correctness is on all Boolean inputs.
+
+[Pivot, Theorem 1](Field.pdf) proposes that for all sufficiently large $n$,
 
 $$
-L(\mathrm{mult}_n)\ge
-\max_{1\le d\le n}\left(n-d+\left\lceil\frac{17n}{9}(1-2^{-d})\right\rceil\right)
-=\frac{26}{9}n-O(\log n).
+L(M_n)>3.0311n.
 $$
 
-At degree 571 this requires **at least 1,639 AND gates**. The exact minimum remains open. The table gives necessary gate counts, with $n$ bits in each input.
+With at most $3.031n$ AND gates, the probability of obtaining **every bit** correctly is at most $2^{-n/20000}$ for independent uniform inputs and sufficiently large $n$. The bound concerns the full answer. Individual bits may behave differently.
 
-| $n$ | 128 | 163 | 233 | 283 | 409 | 571 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lower bound | 361 | 462 | 664 | 808 | 1,172 | 1,639 |
+### Finite examples
 
-## How the proof works
+Page 7 uses integer comparisons at each degree. The asymptotic result alone gives no threshold at any of these lengths.
 
-Every nonzero combination of the output bits has polar rank $2n$. For a quadratic function $q$, its polar is the bilinear form $q(x+y)+q(x)+q(y)+q(0)$. Theorem A bounds the average polar rank of quadratic readouts of any $g$-AND circuit by $18g/17$, including the zero mask. Intermediate gates may have higher degree.
+| Bits per input | 128 | 163 | 233 | 283 | 409 | 571 | 1,024 | 2,048 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum ANDs required by the bound | 378 | 484 | 696 | 847 | 1,228 | **1,719** | 3,091 | 6,194 |
 
-The proof first examines executions with all gate values zero. It then turns on the last gate in a group and tracks the effect on later gates. This second step accounts for directions shared by different groups. Cancelling a suffix of gates while keeping $d$ independent output combinations gives the displayed bound.
+At 571 bits the [v0.3 estimate](https://github.com/breadslightlystale/binary-field-multiplication/releases/tag/v0.3) was 1,639. Whether 1,719 gates suffice remains open.
 
-## Other consequences
+### How Pivot works
 
-- A quadratic almost perfect nonlinear map on an odd number $m\ge3$ of bits requires at least $35m/18-O(\log m)$ AND gates. Equation (4) gives the finite bound with $R=m-1$.
-- For two quadratic outputs $F$ and an arbitrary Boolean task $G$ returned separately on disjoint inputs, Theorem C gives $L(F,G)=L_1(F)+L(G)$. Here $L_1$ counts products of affine forms of the original inputs. The case with no companion addresses a statement of Mirwald and Schnorr. See the [scope of that comparison](CITATIONS.md).
-- Summing $j$ independent products in $\mathbb F_4$ into **one two-bit answer** costs exactly $3j$ extra ANDs. The proof leaves open the structure of every optimal circuit.
+Treat the output of each gate as a free bit and record its error. A backwards scan picks out $n$ positions in a Fourier expansion whose labels remain jointly uniform. Giving these positions their own weights yields the shorter $3.0118$ proof on pages 2–4. The stronger estimate on pages 5–6 uses squared Krawtchouk polynomials. A [second derivation](Pivot-crosscheck.pdf) checks that refinement.
 
-This single paper combines the lower-bound work in *Pairs*, *Shift* and *Field lower bound*. Field v0.3 is self-contained. The circuit constructions and the separate question about mixing inputs in optimal circuits are outside this draft.
+The argument also applies to vectorial bent maps. Page 8 gives a separate $2.03144n$ lower bound for sufficiently large maps satisfying the stated affine correlation hypothesis, including binary field cubing and inversion. The inversion example uses an external character-sum estimate. No claim of superlinear growth or of faster multiplication is made.
+
+## Can one circuit share work across field multiplications?
+
+Take independent input pairs of widths $n_1,\ldots,n_t$. All products must be returned separately, but gates may combine signals from any jobs. [Batch](Batch.pdf) proposes the following lower bound on the total number of two-input AND gates.
+
+$$
+L(M_{n_1},\ldots,M_{n_t})\ge\sum_{j=1}^t (3n_j-\lfloor\log_2 n_j\rfloor-2).
+$$
+
+For **100 independent 571-bit products**, the lower bound is **170,200 ANDs**. The number of jobs can grow arbitrarily. The statement does not cover a single summed answer or a common operand. The paper also treats multiplication modulo square-free binary polynomials, including cyclic convolution of odd length.
+
+[Mean](Mean.pdf) gives the underlying theorem. In a circuit with $g$ ANDs and quadratic output list $F$, the average polar rank of $\lambda\cdot F$ over all masks, including zero, is at most $g$. The proof keeps track of intermediate gate values even when they have higher degree. Read Mean before Batch, especially equation (11) and the selection argument.
+
+**Which bound should I use?** The 1,702 per job follows from Batch. For just one 571-bit product the stronger result above still applies. The argument does not establish additivity of optimal costs.
 
 ## Independent review
 
-For a fresh reading, start with the [referee brief](Field-referee.md) and [paper](Field.pdf). The two proofs of Lemma 2 are on pages 4 and 5. The arguments most specific to the new bound are on pages 6–11. The [review](Field-review.md) records the project’s attempts to break the arguments, examples where shortcuts fail and a summary of the separate AI review.
-
-To reproduce the checks, extract [the supplement](Field-supplement.zip) and run the following commands in its folder. Use Python 3.10 or newer with assertions enabled. No additional Python packages are required.
+Start with the [referee brief](Field-referee.md) and the papers. The [internal review](Field-review.md) explains failure cases and which conclusions depend on which steps. To repeat the checks, extract [the supplement](Field-supplement.zip), enter its folder and use a POSIX shell with Python 3.10 or newer. No additional Python packages are required.
 
 ~~~sh
-sha256sum -c SHA256SUMS
 sh verify.sh
 ~~~
 
-On macOS use `shasum -a 256 -c SHA256SUMS`. The [source archive](Field-source.zip) has its own build instructions. The top-level [manifest](SHA256SUMS) covers every other distributed file in this directory. Both inner archives have their own manifests. Finite tests are supplementary to the proofs.
+The [source archive](Field-source.zip) contains a build script. The [top-level manifest](SHA256SUMS) covers every distributed file beside it. Both ZIPs have their own manifests. On macOS, use `shasum -a 256 -c SHA256SUMS` in the folder you want to verify. On Linux, use `sha256sum -c SHA256SUMS`.
 
 ## Questions and corrections
 
-Use this repository's **Issues** tab for objections, counterexamples, earlier work and reproducibility reports. Please give the version, page or equation, and first disputed inference. For a failed computation, include the command and software versions.
+Please use [GitHub Issues](https://github.com/breadslightlystale/binary-field-multiplication/issues). Include the version, paper, page or equation and the first disputed inference. For failed checks include the command and software versions.
 
 ## Research and review
 
-ChatGPT 6.3 Astra carried out the research and writing. Claude Opus 5.5 contributed review only. It reviewed the earlier drafts and Field v0.3, checked the Section 3 induction proof of Lemma 2 line by line and ran independent computational tests.
+ChatGPT 6.3 Astra developed the arguments and checks. Separate Claude reviews examined Pivot, the independent cross-check of the 3.0311 refinement, Mean and Batch. Claude Opus 5.5 contributed review only. The human coordinator has no background in mathematics and has not verified the proofs. Independent specialist review is invited. There is no formal proof certificate.
 
-The human coordinator organised the work without independently verifying the mathematics. Both assessments were made by AI systems. The paper awaits specialist review and has no formal proof certificate.
-
-This independent project is not an OpenAI publication. Model names imply no endorsement.
+This independent research experiment is not an OpenAI publication. Model names imply no endorsement.
 
 ## Reuse
 
-The original paper, summary, documentation, code and verification data are dedicated to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. Commercial use, modification and redistribution are welcome without permission or attribution. Third-party works, dependencies and embedded fonts retain their own terms.
+Original material is dedicated to the public domain under [CC0 1.0 Universal](LICENSE) to the extent permitted by law. Cited works, dependencies and fonts retain their own terms.

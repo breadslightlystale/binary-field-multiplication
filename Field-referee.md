@@ -1,27 +1,36 @@
-# Referee brief · Field v0.3
+# Referee brief · Field v0.4
 
-Please start with [the paper](Field.pdf) alone. The [source](Field-source.zip) is available for checking formulas. Read the project review and test logs after forming an initial judgement.
+Please report the earliest unsupported implication with its page and equation. Separate a failure in a finite test from a counterexample to a theorem. Earlier work in the same model is welcome.
 
-The circuit is Boolean. An AND can read earlier gates on **both** sides, all affine operations are free, correctness is on the binary cube and only the specified readouts must have degree at most two. A proof for a restricted circuit class would leave the main question open.
+## Mean · Mean.pdf
 
-## First priority · Lemma 2
+1. Reconstruct Lemma 1. Check spanning by the binary choices, the independence criterion for repeated lists, the dimensions after a generic hyperplane quotient, and uniqueness after quotienting by P. Look for a characteristic-two or small-dimension exception.
+2. Attack Lemma 2. The original tight blocks can merge modulo Z. Does attainable boundary spanning suffice for the mixed terms? Check every case of the collapse of Z to a line, the order of extension and projection, and descent to the binary field. Try the five-gate input in identities.py.
+3. In Lemma 3 and Section 7 check that each local restriction is valid on every local solution and linear in the mask. Deleting the last gate must recover an identity on the whole earlier graph. Check this after repeated splits and with unused directions in the ambient space.
+4. Verify the pointwise rank budget (10) for multiple overlapping blocks. Can several contractions claim the same dimension incorrectly? Check the dimension subtraction and both stopping cases. Confirm the conditional probability for a sum of two iid masks, including singular laws.
+5. Check redundant-signal elimination, especially the direction of change in the deficiency. Derive the field and APN corollaries and all small cases independently. For Theorem 3 separately attack the selection, coordinate changes and causal simulation of the second task. Try to force a dependency on a future coordinate.
+6. Replay the scripts and design at least one independent falsification test with a negative control. Separate failures of tempting shortcuts from a failure of the actual claim. Distinguish finite evidence from a proof.
+7. Check prior work for an equivalent or stronger statement with unrestricted nonlinear reuse and any number of quadratic outputs. Distinguish a lower bound in a restricted model and a theorem about just two outputs.
 
-1. **Section 2, page 3.** Prove or refute the isolation claim (7) when three or more spans have collective dependencies. Check the representative criterion with repeated sets, including sublists taking only some copies.
-2. **Section 3, page 4.** Determine whether (8) holds for the full space of bivectors. Check why one choice from each pair spans the required exterior power within a tight block. In the hyperplane induction, check the dimension after the quotient for every subfamily. Are the components obtained with different hyperplanes actually the same elements before quotienting? Identify the precise role of (6) versus (7).
-3. **Section 4, page 5.** Read the second proof separately. Does the transcendence-degree count work for a relation over an extension field? Can a denominator remain after reducing at an irreducible polynomial when individual representative lines become dependent? Check characteristic two, including inseparable irreducibles. State whether each proof works on its own.
+## Batch · Batch.pdf
 
-## Second priority · From shifted tests to Theorem A
+Give one assessment assuming Mean (11) and its representative criterion and a second covering those inputs.
 
-4. **Sections 5–6, pages 6–7.** Try to break separation when projection combines several tight blocks. Follow the outside lift through the retraction and track any mixed term. Check the simultaneous shift construction for coefficient descent and linearity as the mask varies. For Lemma 5 try to produce a shifted response on the full family that fails on the shortened one despite the shorter unlifted identity.
-5. **Sections 8–9, pages 9–10.** Allow arbitrarily interleaved discarded gates. Check the meaning of the prescribed signals, the effect of translating the active slice, and the mixed column after projection. Verify (12) in the original space. Then check the pairing on the chosen section. Can a choice depend on the output mask?
-6. **Sections 7 and 10, pages 8 and 11.** Test whether (13) really supplies the shortened hypothesis, including when the local block has one gate. Check that the conditional masks used in (10) form a linear space with uniform distribution. Derive the increment bound when the overlap vector is nonzero but outside the block's own charged space. Recompute the small matrix cases and the transition at block size 17.
+1. Attack the linear map in Batch page 3. Verify that setting selected Y coordinates in terms of X and earlier signals leaves a chronological circuit. Check that lifting an independent selection together with the 2s kernel forms never uses more than two forms of an original gate. Test redundant signals and the case in which a direct choice is feasible only after changing the formal coordinates.
+2. On page 4 distinguish projecting onto a set of jobs from taking all masks supported on that set. Verify the invariant after repeated removals and the rounding in singleton and larger minimal groups.
+3. On page 5 reconstruct the mark identities and the accounting. Try to force an earlier bypassed gate to be needed as an operand later. Check that the temporary elimination in Lemma 1 is never substituted into the actual scan and that the proof works for unbounded batch sizes.
+4. Verify the square-free consequence and its uniform error term. Check the length-seven example. Look for an earlier equivalent theorem, being careful about the distinction between bilinear or one-layer circuits and arbitrary XOR–AND circuits.
+5. Run the tests and try a separate independent check. Report the first unsupported implication with page and line, even if all finite checks pass. Give separate judgments of correctness, priority and significance. Do not infer equality of optima from additivity of a lower bound.
 
-## Separate conclusions
 
-7. **Section 1, page 2.** Reconstruct the prefix cancellation and integer ceilings. Check the APN radical count, the role of odd dimension, and the rank of every nonzero mask for the field product.
-8. **Sections 11–12, pages 12–13.** Decide whether choosing an earliest maximum selection justifies all substitutions for an arbitrary companion. Check that setting the companion inputs to zero preserves the direct forms used in (15). Test the product sharing step in the simultaneously nonsingular case. Keep the cost equality separate from statements about how individual optima are wired.
-9. **Section 13, page 14.** Flag any earlier result covering the same unrestricted circuit model, inaccurate attribution or confusion between quadratic outputs and one layer of ANDs.
+## Pivot · Field.pdf
 
-## Requested report
+Start with the proof on pages 2–4. Use the supplementary evidence after forming an initial view. Both inputs to an AND may depend on earlier ANDs.
 
-Give a separate verdict for Lemma 2 by each route, Theorem A, both applications of Theorem B and Theorem C. For each objection give the first unsupported inference, a small example if possible, and which conclusions it affects. Distinguish mathematical objections from requests for exposition or literature checks. List any steps left unread. A successful replay alone cannot certify these proofs.
+1. **Conditioning.** For fixed input, is the error vector really uniform before conditioning? Recover the atom at zero after conditioning and check the factor in (1). Track the extra factor of $2^n$ in (4).
+2. **Equation (3).** Prove or refute the claim that one fixed set of reverse pivots works for every choice of labels. Does the last nonzero coordinate survive when nonlinear signals have arbitrary fan-out? Identify exactly which marginal is used in (5).
+3. **Short proof.** Recompute the coefficient estimates and the two margins in (8). Does padding preserve exact success? Give a separate verdict on $3.0118$ before considering the refinement.
+4. **Pages 5–6.** Check Fourier positivity of the new weight, positivity of all ratios before taking logs, convergence under integer rounding, the Cauchy threshold, and both branches at the transition. Compare the tangent argument with [the alternate calculation](Pivot-crosscheck.pdf). Both depend on (5).
+5. **Partial success.** Can a low-rank readout avoid the conclusion? Check the rank completion and the gap between 3.031 and 3.0311. Success means all bits on the same input.
+6. **Finite example.** Recompute the 571-bit exclusion without using the asymptotic coefficient. Separate the ratio at 1,718 from the control at 1,719.
+7. **Applications.** Verify the Walsh normalisation on page 8. Check the zero input, the exceptional frequency and the characteristic-two statement of the external estimate in the inversion example.
