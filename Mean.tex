@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,geometry,hyperref}
+\geometry{left=24mm,right=24mm,top=25mm,bottom=23mm,headheight=16pt}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{sea}{HTML}{00695F}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Mean polar rank in unrestricted XOR-AND circuits},pdfauthor={Independent AI research experiment}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{sea}BOOLEAN CIRCUIT COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Field v0.4 / Mean\quad /\quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}AI-generated draft\quad /\quad Independent review requested}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\page}[1]{\clearpage{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\wt}{wt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\an}{\operatorname{Ann}}
+\newcommand{\ext}{\bigwedge\nolimits^2}
+\newcommand{\mc}{\mathsf L}
+\newcommand{\finishproof}{\hfill$\square$}
+\hypersetup{pdfsubject={Independent AI research draft. Original work under CC0 1.0.}}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Mean polar rank in unrestricted\\[3pt]XOR--AND circuits\par}
+\medskip
+{\large\sffamily\color{sea}A candidate proof and its consequences for binary field multiplication\par}
+\par\smallskip
+{\small\sffamily\color{ink}ChatGPT 6.3 Astra\enspace $\cdot$\enspace Lead AI research system\quad /\quad Independent project\par}
+\medskip
+We count two-input AND gates, with XOR, constants and fan-out free. The inputs are Boolean. Either operand may use arbitrary earlier signals, and their degrees are unrestricted. Write $\mc(F)$ for the least AND count of an output list $F$.
+
+A Boolean function $q$ is quadratic if its square-free binary polynomial has degree at most two. Its polar is
+\[
+     B_q(x,y)=q(x+y)+q(x)+q(y)+q(0).
+\]
+This is a bilinear alternating form. All ranks in the circuit statements are binary.
+
+\head{Theorem 1 \quad Mean rank}
+Let $F$ consist of $m$ quadratic outputs computed with $g$ AND gates. For a uniform binary mask $\lambda\in\F^m$, including zero,
+\[
+              \boxed{\quad\E_\lambda\rk B_{\lambda\cdot F}\ \le\ g.\quad}     \tag{1}
+\]
+More generally, take two independent masks $U,V$ of the same arbitrary law. The conclusion holds for $\lambda=U+V$. The constant one is sharp, already for one AND of two independent input bits.
+
+\head{Consequences}
+\lab{Theorem 2}In any binary basis, multiplication in $\mathbb F_{2^n}$ requires at least
+\[
+                     3n-\lfloor\log_2 n\rfloor-2
+\]
+ANDs for every $n\ge1$. At $n=571$ this gives $1{,}702$. The same estimate applies to any $n$ quadratic outputs on $2n$ bits whose nonzero combinations have full polar rank.
+
+\lab{Theorem 3}If a second task $G$ on disjoint inputs is returned separately, with no degree condition on $G$, then for either mask law in Theorem 1,
+\[
+          \mc(F,G)\ \ge\ \mc(G)+\E_\lambda\rk B_{\lambda\cdot F}.
+\]
+In particular any $F$ attaining (1) at its optimum adds its full cost to every independent task.
+
+\lab{Status}AI-generated research draft. All three claims require independent review. The arguments below are self-contained. The computational checks are supplementary. Neither specialist nor formal verification is claimed.
+
+\page{1\quad Field multiplication and other applications}
+\lab{Prefix bound}Assume every nonzero combination of $m\ge1$ quadratic outputs has polar rank at least $R>0$. Their classes modulo affine functions are independent, so at least $m$ gates are needed. For $1\le d\le m$, impose $m-d$ homogeneous linear conditions on the mask to kill its coefficients on the last $m-d$ gate outputs in the chosen linear readout. The solution space contains a $d$-dimensional subspace. Its basis gives $d$ outputs computed by the prefix. A uniform sum on this basis has rank at least $R$ unless the mask is zero. Thus (1) gives
+\[
+  \mc(F)\ \ge\ \max_{1\le d\le m}
+    \{m-d+\lceil R(1-2^{-d})\rceil\}.                          \tag{2}
+\]
+Here we use the theorem on the prefix alone. For a joint task the discarded gates could be needed for the other output.
+
+\lab{Field product}For any nonzero binary linear functional $f$ on the field, the polar of $f(xy)$ is $f(xy'+x'y)$. For every nonzero $(x,y)$, varying $y'$ if $x\ne0$ or $x'$ otherwise lets the argument of $f$ run through the field. Thus the radical is zero and $R=2n$. Use $m=n$ and $d=1+\lfloor\log_2 n\rfloor\le n$. Then $1\le 2n/2^d<2$, so (2) proves Theorem 2. This choice maximises (2). Indeed for $a=\lfloor\log_2 R\rfloor$ the quantity $d+\lfloor R/2^d\rfloor$ is at least $a+1$ by $2^{a-d}\ge a-d+1$ when $d\le a$, and trivially so otherwise.
+
+\lab{Quadratic APN maps}Suppose $F:\F^m\to\F^m$ is quadratic, $m\ge3$ odd, and almost perfect nonlinear (APN), meaning $F(x+u)+F(x)$ takes each value at most twice for every $u\ne0$. The derivative's linear part in $x$ has kernel $\{0,u\}$, hence precisely one nonzero mask kills its image. Thus each $u\ne0$ lies in exactly one nonzero mask's polar radical. Each such radical contains at least one nonzero vector because alternating matrices have even rank, by successively splitting off nonsingular pairs. Counting gives exactly one per mask. Apply (2) with $R=m-1$ and $d=\lfloor\log_2 R\rfloor$, giving $2m-2-\lfloor\log_2(m-1)\rfloor$.
+
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+Bits $n$ & Earlier field draft & Theorem 2 & Quadratic APN, $m=n$\\
+\midrule
+128&361&375&---\\
+163&462&480&317\\
+233&664&690&457\\
+283&808&839&556\\
+409&1,172&1,217&808\\
+571&1,639&1,702&1,131\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=571$ we use $d=10$, giving $561+\lceil1142\cdot1023/1024\rceil=1702$.
+
+The earlier column is the project's \emph{Field v0.3} estimate. All entries are necessary counts. The proof gives no implementation or assertion of optimality.
+
+\page{2\quad Keep the gate outputs as coordinates}
+Normalise a circuit in chronological order so both operands at each gate are constant-free. Replace $(a+s)(b+t)$ by $ab$ and propagate $ta+sb+st$ to later uses for free. Write $X$ for the space of input linear forms. Adjoin a formal coordinate $h_i$ for the output of every gate and put
+\[
+ W=X\oplus\langle h_1,\ldots,h_g\rangle,\qquad
+ L_i=\langle h_i,a_i,b_i\rangle\le W,\qquad L_S=\sum_{i\in S} L_i .
+\]
+Here $a_i,b_i\in X+\langle h_j:j<i\rangle$ are the actual wired operands, with no expansion of earlier gate functions. A point $u\in W^*$ is a graph point if
+\[
+             u(h_i)=u(a_i)u(b_i)\quad(1\le i\le g).
+\]
+These points are precisely the circuit executions by chronology. The origin is one of them.
+
+\lab{From an output to an identity}Choose an affine-plus-gate expression for each readout. For each mask $\lambda$, add that expression to the desired quadratic $\lambda\cdot F$ on the formal space. The resulting quadratic $Q_\lambda$ vanishes on all graph points. It is linear in $\lambda$ and its polar $B_\lambda$ is supported on $X$, since the added expression is affine in the formal coordinates.
+
+We identify alternating forms on $W^*$ with $\ext W$. The polar of $ab$ is $a\wedge b$, with contraction $\iota_u(a\wedge b)=u(a)b+u(b)a$. The image of a bivector means the image of its contraction map. For $T\le W$ put $\an(T)=\{u\in W^*:u(T)=0\}$.
+
+\head{Outline of the proof}
+The AND truth table has three nonzero local states $(h_i,a_i,b_i)$, namely $001,010,111$. Each state together with zero is a line of valid states. Constraining each gate to one such line yields linear tests on $Q_\lambda$. We first show that the tests split its polar into pieces, each with a genuine local quadratic identity.
+
+On each piece, inspect the last gate. A nonzero polar column there forces a shared direction with a later piece. A zero column leaves one scalar test. Passing it permits deletion of the gate \emph{while keeping a full graph identity}. An earlier approach kept only tests on inputs giving zero gate outputs. Those tests alone do not justify recursion.
+
+The dimension count is pointwise in the mask. Only the final scalar test needs averaging. Sections 3--5 supply the linear algebra, Sections 6--8 prove the mean bound and Section 9 treats an independent task.
+
+\page{3\quad Independent choices and tight sets}
+\lab{Representative criterion}For finitely many lists of vectors one may choose one independent representative per list precisely when each subfamily has combined rank at least its cardinality. Necessity is immediate. For sufficiency induct on the number of lists. If a proper nonempty subfamily has equality, solve it first and solve the remainder modulo its span. Taking unions with that subfamily gives the quotient condition. Otherwise pick any nonzero first representative and quotient by it. Strict inequalities on proper subfamilies suffice. Empty and single lists are immediate. Repeating a basis list $r$ times allows us to demand $r$ representatives from a space.
+
+\lab{Strict triples}For now work over any field of characteristic two. A family of three-dimensional spaces $L_i$ in a space $D$ is strict if
+\[
+                 \dim L_S\ge2|S|+1\quad(S\ne\varnothing).        \tag{3}
+\]
+Call a nonempty set tight at equality. Singletons are tight. Two tight sets sharing an index have tight union by dimension submodularity and (3). Thus maximal tight sets partition the indices. With $D_j$ their spans and $d_j=\dim D_j$, any union of two or more satisfies
+\[
+            \dim\sum_{j\in A}D_j\ge 2+\sum_{j\in A}(d_j-1).
+                                                                    \tag{4}
+\]
+Indeed a union attaining only one extra dimension would itself be tight.
+
+\lab{Directness}Whenever the spaces $D_j$ satisfy the weaker condition
+\[
+            \dim\sum_{j\in A}D_j\ge 1+\sum_{j\in A}(d_j-1)
+                  \quad(A\ne\varnothing),                          \tag{5}
+\]
+their exterior squares form a direct sum. Fix one $D_i$. Modulo $D_i$ choose $d_j-1$ independent representatives from each other $D_j$, jointly independent by (5) applied with $i$ adjoined. Quotient the original space by the span of their lifts in the corresponding $D_j$. This preserves $D_i$ injectively and reduces each other space to dimension at most one. Projecting a relation of bivectors shows that its $i$th term vanishes. Repeat for every $i$.
+
+\lab{The local choices}In the binary case the planes imposing the three valid lines of Section 2 are
+\[
+ \langle h_i,a_i\rangle,\quad \langle h_i,b_i\rangle,\quad
+ \langle h_i+a_i,h_i+b_i\rangle .                                   \tag{6}
+\]
+Their basis wedges span $\ext L_i$ when the triple is independent. Consequently whenever two representatives per gate can be chosen jointly independent modulo a fixed space, one can use the pairs in (6). Expand the nonzero wedge of the original representatives in these basis wedges. At least one term is nonzero in the quotient.
+
+\page{4\quad The exterior calculation}
+\lab{Lemma 1}In a strict family in $D$, write $D_j$ for the spans of the maximal tight blocks. If $B\in\ext D$, then
+\[
+ B\wedge\bigwedge_i w_i=0\ \text{for every }w_i\in\ext L_i
+      \quad\Longleftrightarrow\quad B\in\bigoplus_j\ext D_j .        \tag{7}
+\]
+For independent chosen pairs spanning $T$, the wedge test says that $B$ vanishes on $\an(T)\times\an(T)$, by extending their basis. Dependent choices give zero automatically.
+
+\lab{Proof}For a tight block of $k$ gates the products of its pair wedges span $\bigwedge^{2k}D_j$. Indeed modulo any nonzero $v\in D_j$ one may choose two independent representatives per gate by (3). Their wedge pairs nontrivially with $v$. The perfect pairing between $D_j$ and its next-to-top exterior power proves spanning. Thus the tests become
+\[
+ B\wedge w'_1\wedge\cdots\wedge w'_r=0,\qquad w'_j\in\bigwedge^{d_j-1}D_j.
+\]
+The proposed summands pass by dimension. Prove necessity for arbitrary spaces obeying (4) by induction on their number $r$. At $r=0$ the test is $B=0$. We may extend to an infinite field, since the tests are multilinear and membership descends by solving linear equations over the original field.
+
+Put $D_1=P$, $d=\dim P$. Choose a basis of $P^*$ whose members $\ell$ are each nonzero on every nonzero intersection $P\cap D_A$, where $D_A=\sum_{j\in A}D_j$ for $A\subseteq\{2,\ldots,r\}$. Each choice avoids finitely many proper subspaces over the infinite field. Put $H=\ker\ell$ inside $P$. The other spaces embed modulo $H$ by pairwise disjointness from (4). Their sums still obey (4). Indeed if $P\cap D_A=0$ their dimension is unchanged. Otherwise the dimension modulo $H$ is
+\[
+           \dim(D_A+P)-d+1\ \ge\ 2+\sum_{j\in A}(d_j-1).
+\]
+Use a basis wedge of $H$ as $w'_1$. The tests descend modulo $H$ by basis extension. By induction there are $B_{j,H}\in\ext D_j$ with $B-\sum_{j>1}B_{j,H}\in H\wedge D$.
+
+Project further modulo $P$. The other spaces embed there and satisfy (5) by (4) with $P$ adjoined. Directness gives uniqueness, so $B_{j,H}$ is independent of $H$. In a splitting $D=P\oplus P'$ the common remainder has zero $\ext P'$ part. Its mixed part in $P\otimes P'$ is killed by every $\ell\otimes 1$ of the chosen basis, hence vanishes. Only $\ext P$ remains. \finishproof
+
+\page{5\quad Splitting a quadratic graph identity}
+Set $\delta=\max_S(2|S|-\dim L_S)$, including the empty set. Choose a maximiser $J$ of largest size, put $Z=L_J$ and $I=[g]\setminus J$. Write bars for projection modulo $Z$. For every nonempty $S\subseteq I$, comparison with $J\cup S$ gives
+\[
+    \dim\bar L_S\ge2|S|+1 .                                       \tag{8}
+\]
+The original triples on $I$ are therefore strict too. Let $\mathcal C$ consist of their maximal tight blocks \emph{before} projection. Each such $L_C$ embeds modulo $Z$.
+
+\lab{Lemma 2}Suppose the graph spans $W^*$. If a quadratic $Q$ vanishes on the graph, then its polar splits uniquely as
+\[
+ B=B_J+\sum_{C\in\mathcal C} B_C,\qquad
+ B_J\in\ext Z,\qquad B_C\in\ext L_C .                            \tag{9}
+\]
+The same conclusion holds for $Z=0$ and any strict family without the spanning hypothesis.
+
+\lab{Proof}Choose one pair (6) per $i\in I$, with combined span $T$. Put $K_0=\an(T+Z)$ and $K=\an(T)$. All points of $K_0$ are graph points, so $B(K_0,K_0)=0$. If the pairs are jointly independent modulo $Z$, restriction maps $K$ onto $Z^*$. The restrictions of actual executions span $Z^*$. For each such restriction, every lift in $K$ satisfies all the gates, since the gates of $J$ depend only on $Z$ and the others satisfy (6). For any such lift $u$ and $w\in K_0$, all of $u,u+w,w,0$ are graph points. Hence $B(w,u)=0$. These lifts together with $K_0$ span $K$, giving $B(K_0,K)=0$. In a basis starting with bases of $T$ and $Z$, this says
+\[
+                           B\in T\wedge W+\ext Z.
+\]
+For $Z=0$ the first test alone gives (7) by (6), completing that case.
+
+For $Z\ne0$, split $W=Y\oplus Z$. Over a rational function field send a basis $z_j$ of $Z$ to $t_j e$ for independent indeterminates $t_j$ and one new vector $e$, fixing $Y$. Call the map $\pi$. All spaces are extended only after the binary tests. The lifted triples stay strict by (8). If the lifted chosen pairs are dependent, their wedge is zero. If independent modulo $Z$, the displayed containment gives the lifted wedge test since $\ext Z$ dies. In the remaining case the lifted span contains $e$ by rank loss. Then $B(K_0,K_0)=0$ gives $B\in(T+Z)\wedge W$, which also suffices.
+
+Thus Lemma 1 applies to the lifted polar. A set tight after lifting is tight modulo $Z$ and has $L_S\cap Z=0$, since any nonzero binary vector in that intersection survives along $e$. Conversely full tight sets stay tight. The remaining descent is on page 7.
+
+\page{6\quad Recovering the local equations}
+\lab{Completion of Lemma 2}Project the lifted decomposition further by killing $e$. The spaces $\bar L_C$ satisfy (5) by (8) on unions of blocks, and keep their original dimensions. Hence the projected components are unique. This is a binary linear system with a unique solution over an extension, so its solution is binary. Lift each component uniquely to $B_C\in\ext L_C$. Each $\pi L_C$ also projects isomorphically onto $\bar L_C$, so the lifted polar is the sum of the images of these $B_C$.
+
+The remainder $B-\sum B_C$ has zero $\ext Y$ component and vanishes under the exterior map of $\pi$. Write its mixed part as $\sum_j y_j\wedge z_j$ with $y_j\in Y$. Then $\sum_j t_j y_j=0$, so every $y_j=0$. The remainder lies in $\ext Z$. Projected uniqueness gives uniqueness in (9), including linear dependence on $B$. \finishproof
+
+\head{Lemma 3 \quad Each block has a graph identity}
+For each $C$ in (9), there is a quadratic $Q_C$ on $L_C^*$ with polar $B_C$ that vanishes on every local solution of
+\[
+                 u(h_j)=u(a_j)u(b_j)\qquad(j\in C).
+\]
+The choice can be made linear in $Q$. The claim also holds in the strict case with $Z=0$, in any ambient space containing the triples.
+
+\lab{Proof}Select one pair (6) per $i\in I\setminus C$, jointly independent modulo $Z+L_C$. For a sublist $S$ of these gates, (8) on $C\cup S$ gives at least $2|S|$ dimensions after quotienting, since $\dim\bar L_C=2|C|+1$. Section 3 proves existence of the selection. Write $T$ for its span. Since $L_C\cap(Z+T)=0$, restriction maps $\an(Z+T)$ onto $L_C^*$. Fix a linear section $v$ of this restriction independently of $Q$.
+
+Put $Q_C=Q\circ v$. For a local solution, the lift satisfies the gates of $C$ by restriction, those of $J$ by zero, and all others by (6). Thus $Q_C$ vanishes on every local solution. Its polar gets no contribution from $B_J$. For any other block $A$, the chosen $2|A|$ forms in $L_A$ are independent and $\dim L_A=2|A|+1$. Thus the lifts restrict to at most a line on $L_A$, where $B_A$ vanishes by alternation. The only contribution is $B_C$. \finishproof
+
+\lab{Why this matters}An identity on all local graph points remains valid when a removed signal is assigned its prescribed value. It would not suffice to retain only the points where all local signals vanish.
+
+\page{7\quad Recursive deletion and the rank count}
+First assume the graph spans $W^*$. Use (9) and Lemma 3. The dense set $J$ is set aside. Each tight block $C$ starts an independent recursion in the sense that its decisions do not depend on decisions in other branches. All branches use the same mask.
+
+\lab{One node}Let $k=|C|$ and $i=\max C$. Write $e_i\in W^*$ for the coordinate functional dual to $h_i$ and zero on $X$ and every other $h_j$. Also write $e_i$ for its restriction to $L_C$. Calculate
+\[
+                  E_C=\iota_{e_i}B_C,\qquad t_C=Q_C(e_i).
+\]
+Both depend linearly on the mask on the subspace reaching this node. Use the following rules in the stated order.
+\begin{enumerate}
+\item If $E_C\ne0$, stop this block and charge $k$.
+\item If $E_C=0$ and $t_C=1$, stop this block and charge $k+1$.
+\item If both vanish, delete $i$ and split the remaining list into its maximal tight blocks. Recurse on those blocks.
+\end{enumerate}
+In the last case $Q_C(u+e_i)=Q_C(u)$ by polarisation and $Q_C(0)=0$. Hence $Q_C$ descends to the dual of $L_C^-=L_C\cap\ker e_i$. This space of forms contains all the earlier triples in $C$ and both operands of $i$ by chronology. Any point solving the earlier equations there can be extended to a local solution by setting $h_i$ to its required value. Thus the descended quadratic vanishes on the earlier graph. Apply Lemmas 2 and 3 with $Z=0$ to the remaining strict list in $L_C^-$. The child polars sum to the parent polar inside $\ext W$. With no children the descended quadratic is zero. Each child uses the original triples, so the procedure terminates.
+
+\head{Pointwise rank bound}
+For a fixed mask the stopped blocks partition the undeleted gates of $I$. Their polars together with $B_J$ sum to $B_\lambda$. Form a span starting with $Z$ and adjoining stopped spaces $L_C$ in decreasing order of $\max C$. Each costs at most $2k+1$ dimensions. In case 1 it costs at most $2k$. Indeed $B_\lambda$ has zero contraction by $e_i$. Every stopped block with smaller maximum has zero contraction by chronology. Therefore $0\ne E_C$ is already in the preceding span.
+
+The final span contains $\im B_\lambda\subseteq X$ and the distinct $h_j$ for all dense and stopped gates. These coordinate directions are independent modulo $X$. Subtracting their count gives
+\[
+            \rk B_\lambda\le\dim Z-|J|+\sum_{\rm stopped}\text{charge}(C). \tag{10}
+\]
+
+\page{8\quad Averaging and redundant gates}
+\lab{The scalar test}The partitions and sections can be fixed before the mask is sampled. Reaching a node requires only the vanishing of linear tests at its ancestors. Hence its mask domain is a linear subspace. Conditional on reaching it and on $E_C=0$, the remaining scalar $t_C$ is one with probability at most $1/2$ for a uniform mask.
+
+The same assertion holds for $\lambda=U+V$ with independent identically distributed masks. Combine the conditioning equations into $\lambda\in K$ for a subspace $K$. This is exactly the event that $U,V$ belong to the same coset of $K$. Conditional on any specified common coset of positive probability, the draws remain independent and identically distributed there. Extend the scalar linearly from $K$ to all masks. If its probability of one on this coset is $p$, the probability of disagreement is $2p(1-p)\le1/2$. Average over the cosets. No conditioning on outcomes in sibling blocks is used.
+
+\lab{Expected charge}Given that a node of size $k$ is reached, its expected total charge is at most $k$ by induction. Case 1 costs $k$. Given zero contraction, case 2 costs $k+1$ and has probability at most half. In case 3 the child sizes sum to $k-1$ and the inductive bound applies conditional on reaching each child, exactly the event that the parent took case 3. This proves the assertion, including $k=1$. Taking expectations in (10) gives
+\[
+           \E\rk B_\lambda\le\dim Z-|J|+|I|=g-\delta.               \tag{11}
+\]
+
+\head{The graph need not span}
+Suppose a nonzero form $r\in W$ vanishes on the graph. Then $r\in Z$. Otherwise (8) permits pairs (6) for all of $I$ independently modulo $Z+\langle r\rangle$. Killing the chosen pairs and $Z$ leaves $r$ free to take value one, producing a graph point contradicting the relation.
+
+Write $r=h_i+u$ with the latest signal occurring in $r$ singled out. A nonzero relation on inputs alone is impossible. Substitute the earlier expression $u$ for $h_i$ everywhere and delete gate $i$. Chronology preserves the computation and the new space of forms identifies with $W/\langle r\rangle$. Constant-free operands remain constant-free. If $i\notin J$, the same set $J$ shows that the new deficiency is at least $\delta$. If $i\in J$, the image of $L_{J\setminus\{i\}}$ has dimension at most $\dim Z-1$ because $r\in Z$. Thus the new deficiency is at least $\delta-1$. In either case $g-\delta$ does not increase. Repeat until the graph spans and apply (11). This proves (11) for the original presentation and hence Theorem 1. \finishproof
+
+\page{9\quad An arbitrary independent computation}
+Consider a joint circuit for $F(x),G(y)$. Normalise it and form $W,L_i,\delta$ after setting $y=0$, retaining every gate. By (11) the expected rank for $F$ is at most $g-\delta$. We show $\mc(G)\le\delta$.
+
+\head{Choosing operands}
+We claim there is an independent selection of $2g-\delta$ forms from the gate spaces, with one or two per gate. This is the maximum since the gates in $J$ supply at most $\dim Z$ independent forms.
+
+Start with counts $r_i=1$ for every gate. Keep the constraints
+\[
+         r(S)=\sum_{i\in S}r_i\le\dim L_S \qquad (S\subseteq[g]).
+\]
+They hold initially because the $h_i$ are independent. Increase any one count from one to two when this preserves all constraints. At termination, each index still counted once belongs to some set attaining equality. Equality sets are closed under union by submodularity of dimension and additivity of the counts over disjoint sets. Let $S$ be the union of these sets, possibly empty. All counts outside $S$ are two. Hence
+\[
+  2g-\sum_i r_i=2|S|-\dim L_S\le\delta .
+\]
+The reverse inequality follows from the constraint on $J$. Apply the representative criterion of Section 3 to $r_i$ copies of a basis list of each $L_i$. Any subfamily with index support $A$ has size at most $r(A)$, so the criterion applies.
+
+It matters that we choose the vectors only after choosing the counts. With $h_1=xy$, $h_2=xz$ and $h_3=h_1h_2$, one has $\delta=0$ but $L_3$ vanishes modulo the three original output coordinates. Fixing these coordinates in advance would prevent a second choice for gate 3.
+
+In the nonzero wedge of the selected forms, expand each double choice using (6), and each single choice using $h_i,h_i+a_i,h_i+b_i$. These span the required exterior squares and spaces even for dependent triples, by expanding $(h_i+a_i)\wedge(h_i+b_i)$. Some binary term is nonzero.
+
+For a double choice use $h_i$ and the chosen operand in the first two cases of (6). For the third use $h'_i=h_i+a_i=a_i(a_i+b_i)$ and the operand $a_i+b_i$. For a single use the indicated $h'_i$, with $h_i+b_i=(a_i+b_i)b_i$ also available. These identities hold on Boolean inputs. Propagate changes chronologically in the joint circuit. Write $h'_i=h_i$ if unchanged. The new signals are a triangular change of coordinates. After setting $y=0$ and quotienting by all $h'_i$, the selected $g-\delta$ operands have independent direct $x$ parts. These coefficients of $x$ are the same in the joint wiring.
+
+\page{10\quad Eliminating the selected gates}
+Among all independent selections of $g-\delta$ direct $x$ forms in the transformed circuit, at most one operand per gate, take one with lexicographically earliest increasing list of gate indices.
+
+At every skipped gate both direct $x$ forms belong to the span of the preceding selections. Otherwise a form outside the preceding span can replace a later selection if there is one. Indeed if outside the final span it can replace any later choice, and if inside it has a nonzero coefficient on some later choice. If there is no later selection, a form outside the span would increase the selection size. This is impossible because the $g$ formal gate coordinates together with a larger selection would exceed the bound $2g-\delta$ for the original triples. The changes within each triple and the full triangular substitution preserve these dimensions.
+
+Use the selected forms as coordinates on $x$, completing to a basis. For each given $y$ run the circuit in order. At a selected gate, assign its coordinate to cancel the chosen operand's remaining terms in $y$ and earlier signals. Its AND value is then zero. At a skipped gate both $x$ parts are already determined, so spend one AND. Assign unused coordinates zero. The resulting $x(y)$ and signals satisfy every gate equation, and the separately returned $G(y)$ is unchanged. All assignments used only affine operations on $y$ and available signals apart from the $\delta$ skipped ANDs.
+
+Thus $\mc(G)\le\delta$, which with (11) proves Theorem 3. \finishproof
+
+\head{Consequences and limits}
+For a pair of quadratics with polars $A,B$, take the uniform law to get
+\[
+           4(\mc(F,G)-\mc(G))\ge
+           \rk A+\rk B+\rk(A+B).
+\]
+For instance the sum of $j$ independent products in $\mathbb F_4$, returned as one two-bit answer, has rank $4j$ for each of its three nonzero masks. Each product uses three ANDs, by computing $ac,bd,(a+b)(c+d)$ for $(a+b\omega)(c+d\omega)$ with $\omega^2=1+\omega$. Both coordinates are linear combinations of these products. Thus this task adds exactly $3j$ gates to any independent task.
+
+For the $n$-bit field product, Theorem 3 by itself adds only $\lceil 2n(1-2^{-n})\rceil$ to the cost of a companion. Theorem 2 uses a prefix argument which need not preserve that companion. We make no claim of general direct-sum equality.
+
+\page{11\quad A test case, context and verification}
+\lab{A nonzero column is essential}Take independent bits $x,y,a,b,c,d$ and
+\[
+ h_1=xy,\quad h_2=(a+h_1)b,\quad h_3=ac,\quad h_4=(b+x)(d+h_1).
+\]
+Then $h_2+h_4=ab+(b+x)d+xy$ since $xh_1=h_1$ on the graph. In the formal variables, the difference between the two expressions is the sum of the gate identities for gates 2 and 4 and the quadratic
+\[
+                      Q_1=xy+xh_1 .
+\]
+Indeed $Q_1$ vanishes on the graph by $xh_1=h_1$ and $h_1=xy$. At the first gate, $Q_1(e_1)=0$ yet $\iota_{e_1}B_{Q_1}=x\ne0$. Deleting gate 1 just because the scalar is zero would leave $xy$ at $h_1=0$, which fails at $x=y=1$. The nonzero contraction $x$ is in the span of later blocks, as required in (10).
+
+\head{What to check}
+The proof uses binary assignments for all gate identities. The field extensions in Sections 4 and 5 serve only linear algebra. In particular the test on the dense part in Section 5 requires spanning by attainable assignments. It does not presume that every boundary value can be realised. The recursive step in Section 7 must keep the entire quadratic identity even when the original graph equations have acquired mixed signal terms. For Theorem 3 the change of basis must be implementable in chronological order.
+
+The main test covers 3,003 small circuits and 42,574 quadratic readout masks. Only six nonzero contraction stops occur, so the archive also tests 60 invertible changes of the same example above. These share one structure. Separate checks cover redundant signals and the selection step in Section 9. Finite examples can expose errors in the accounting. They cannot verify a claim over all circuits.
+
+\head{Prior context}
+The project draft \emph{Field v0.3} gave a factor $18/17$ in (1) by working on input coordinates. The present argument retains the output coordinates of the gates. It uses no circuit or tensor-rank lower bound from another paper.
+
+J. Boyar and M. G. Find, \emph{Multiplicative Complexity of Vector Valued Boolean Functions}, \href{https://arxiv.org/abs/1407.6169}{arXiv:1407.6169}, pp. 4 and 10, give a stronger asymptotic coefficient $3.52$ for a single AND layer (Corollary 2). Y. Obuchi's \href{https://github.com/ObuchiYuki/small-open-problems}{small-open-problems} index records the related pair inequality for one-sided circuits in its section on quadratic forms. Slop Dealer Research, \href{https://slopdealer.com/research/papers/mf-147/}{MF-147}, states the unrestricted estimate $\lceil 5n/2\rceil-2$. This draft makes no claim of priority or of a $3.52$ bound with arbitrary reuse.
+
+\lab{Provenance}ChatGPT 6.3 Astra developed this argument and the checks in an independent AI research experiment. The coordinator has no background in mathematics and has not verified the proof. This is not an OpenAI publication.
+\end{document}

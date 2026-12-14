@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,geometry,hyperref}
+\geometry{left=24mm,right=24mm,top=25mm,bottom=23mm,headheight=16pt}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{sea}{HTML}{00695F}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Pivot - checking the refinement on pages 5 and 6},pdfauthor={Independent AI research experiment}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{sea}BOOLEAN CIRCUIT COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Field v0.4 / Check\quad /\quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}AI-generated draft\quad /\quad Independent review requested}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\page}[1]{\clearpage{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\wt}{wt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\an}{\operatorname{Ann}}
+\newcommand{\ext}{\bigwedge\nolimits^2}
+\newcommand{\mc}{\mathsf L}
+\newcommand{\finishproof}{\hfill$\square$}
+\hypersetup{pdfsubject={Independent AI research draft. Original work under CC0 1.0.}}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Pivot \quad Checking the refinement\par}
+\medskip
+{\large\sffamily\color{sea}An alternative calculation for pages 5--6 of the 13 December draft\par}
+\medskip
+\lab{Finding}The $3.0311$ calculation survives an alternative evaluation of the integral and a check of all possible maxima. The two exponent margins using the original paper's rounded bounds are greater than $.00010489$ and $.00020594$, respectively. The proof needs both above $.0001$. This note assumes inequality (5) in \emph{Pivot}. It makes no change to the theorem.
+
+\head{1\quad A positive ratio and a closed integral}
+Use binary logs and binary entropy $H$. As in \emph{Pivot}, take
+\[
+  (a,b,r,c)=(.28307,.0667,.00712,2.0311),\quad
+  v(q)=\frac{a-q/2}{1-q},\quad D(q)=q+(1-q)H(v(q))-2H(a).
+\]
+Put $m=\lfloor cn\rfloor$, $k=\lfloor rm\rfloor$. For even $h$ nearest $q_0m$, $q_0=.382$, let $u=1-2h/m$. The normalised polynomials satisfy $K_0=1$, $K_1=u$ and
+\[
+ (m-j)K_{j+1}=(m-2h)K_j-jK_{j-1}.
+\]
+For $0\le t\le r$, the larger root $\rho_u(t)$ of $(1-t)x^2-ux+t=0$ is positive and below one for large $m$. Indeed $u\to .236$, $u^2>4r(1-r)$ eventually and the quadratic formula gives $\rho_u(t)\le u/(1-r)<1$. Implicit differentiation gives
+\[
+ \rho'_u(t)=\frac{\rho_u(t)^2-1}{\sqrt{u^2-4t(1-t)}}<0 .
+\]
+Start at $K_1/K_0=\rho_u(0)$. If $K_j/K_{j-1}\ge \rho_u((j-1)/m)$, then it is at least $\rho_u(t)>0$ at $t=j/m$. The map $x\mapsto (u-t/x)/(1-t)$ is increasing on positive $x$ for $t>0$ and fixes $\rho_u(t)$. Applying it gives $K_{j+1}/K_j\ge \rho_u(t)$. This induction justifies every division and logarithm. The product of these ratios and the weight-$h$ part of $Z$ give (9) in \emph{Pivot}. The log integrands converge uniformly since the discriminant stays positive and bounded away from zero.
+
+\head{Evaluate the integral without rectangles}
+Set $u_0=1-2q_0$. For $0<t\le r$ put $z=z(t)$ equal to the smaller root of $(1-t)z^2-u_0z+t=0$. Define
+\[
+ G(t)=(1-q_0)\log(1+z)+q_0\log(1-z)-t\log z-H(t).
+\]
+The derivative of this expression with respect to $z$ vanishes since $(u_0-z)/(1-z^2)=t/z$. The derivative along $z(t)$ is therefore
+\[
+ G'(t)=-\log z-\log((1-t)/t)=\log\rho_{u_0}(t),
+\]
+by the product of the roots. Since $z(t)\sim t/u_0$, $G(0)=0$ by continuity. Thus the lower expression for $\liminf m^{-1}\log Z$ is exactly $H(q_0)+D(q_0)+2G(r)$.
+
+\page{2\quad Checking all weights without a grid}
+For the pivot term, the derivative in \emph{Pivot}, page 5, has the sign of
+$4(b-t)(1-b-t)-t^2$. This is strictly decreasing for $0\le t\le b$ and changes sign. Its single root there gives the maximum $J_*$.
+
+\head{Cauchy's estimate and the first interval}
+For the other block put $q=h/m$, now ranging through $[0,2a]$. Write $s=.074$. On $|z|=s$ the polynomial $(1+z)^{m-h}(1-z)^h$ has log modulus divided by $m$ equal to
+\[
+ L_q(y)=\tfrac{1-q}2\log(1+s^2+2sy)+\tfrac q2\log(1+s^2-2sy),
+ \qquad y=\cos(\arg z).
+\]
+This is concave. Its derivative at $1$ has the sign of $(1-q)/(1+s)^2-q/(1-s)^2$, nonnegative precisely for $q\le 1/2-s/(1+s^2)$. This covers $0\le q\le .426$. Thus the maximum modulus occurs at $z=s$. Divide that modulus by $s^k$ to bound the coefficient of $z^k$, then divide by $\binom mk$ to bound $|K_k(h)|$. After squaring, the upper rate for $2^h\nu(v)K_k(h)^2$ at a particular word is
+\[
+ A(q)=q+D(q)+2[(1-q)\log(1+s)+q\log(1-s)-r\log s-H(r)].
+\]
+Since $(q+D(q))'=2+\tfrac12\log(v(q)(1-v(q)))$, the sign of $A'(q)$ is the sign of
+\[
+ 16v(q)(1-v(q))(1-s)^4-(1+s)^4 .
+\]
+As $v$ decreases from $a<1/2$, this expression decreases. Its unique zero is in $(.413,.414)$.
+
+\head{The entire remaining interval}
+Character orthogonality gives $\binom mh K_k(h)^2\le 2^m/\binom mk$. Hence on $[.426,2a]$ use
+\[
+ B(q)=q+D(q)+1-H(q)-H(r).
+\]
+On the interior, $B'(q)=2+\tfrac12\log(v(q)(1-v(q)))+\log(q/(1-q))$ has the sign of
+\[
+ P(q)=16q^2(a-q/2)(1-a-q/2)-(1-q)^4.
+\]
+At $-2,.426,.46,.51,2$ the signs are respectively $+,-,+,-,+$. These four disjoint changes account for all four roots of the quartic. Since $P(2a)=-(1-2a)^4<0$, the last root is beyond $2a$. Hence on the interval in question the function decreases, increases, then decreases. Its maximum is either the left endpoint or the second internal root, which lies in $(.496,.497)$. The right endpoint follows by continuity. Including $.426$ in both checks handles the change of formula.
+
+\lab{Why this covers integer weights}The binomial estimates of \emph{Pivot}, page 4, lose at most a logarithmic term per binomial. Entropy is uniformly continuous up to the endpoints and $1-q\ge1-2a>0$. Thus rounding the radii contributes a uniform $o(1)$ in the rates, including near $2a$. Zero probabilities can be omitted.
+
+\page{3\quad Margins and the success guarantee}
+\head{Numerical comparison}
+The accompanying \texttt{crosscheck.py} isolates each root with rational endpoints and evaluates the log expressions by repeated squaring with outward integer rounding. All values below are rounded outwards. The script has no dependency on the earlier verifier.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Lower endpoint & Upper endpoint\\
+\midrule
+Pivot maximum $J_*$ & $.1283328419$ & $.1283328420$\\
+Lower expression in (9) & $-.0335695775$ & $-.0335695774$\\
+Maximum of $A$ & $-.6045401648$ & $-.6045401647$\\
+Interior peak of $B$ & $-.6045411145$ & $-.6045411144$\\
+$B(.426)$ & $-.6051136808$ & $-.6051136807$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum of $A$ exceeds both candidates for $B$. The bounds used by the original manuscript, $J_{\rm cap}=.128337938$, $Z_0=-.033585453$, $D_0=-.604529218$, are conservative in the required directions. For these three printed bounds the guaranteed margins are
+\[
+ \begin{split}
+ H(b)+c(H(a)+Z_0-1)&\in[.0001048925,.0001048926],\\
+ 1-J_{\rm cap}-c(1+D_0-Z_0)&\in[.0002059430,.0002059431].
+ \end{split}
+\]
+Using the tighter expressions in the table instead gives lower bounds $.0001371372$ and $.0002655177$. These are different estimates of the available slack. Sampling the objective on a mesh alone cannot establish an upper bound on its maximum. The root count on page 2 supplies that missing justification independently of the manuscript's interval partition.
+
+\head{Success on the whole output}
+Let $p$ be the fraction of uniform inputs where the entire answer is correct. For a full-rank readout with $g=n+\lfloor cn\rfloor$ gates, inequality (5) and the two positive margins give
+\[
+             p\le 2^{-.0001n+o(n)}+2^{-.0001n+o(n)}
+                \le 2^{-n/20000}
+\]
+eventually. The terms hidden by $o(n)$ depend only on the parameters and lengths. This excludes exact circuits with $g\le 3.0311n$ by padding. Exactness forces a full-rank readout by the bent property.
+
+If $g\le3.031n$ and the readout lacks $h$ independent columns, (2) gives $p\le2^{-h}+2^{-n}$ when $h\ge .0001n$, which suffices eventually. Otherwise add $h$ zero gates with columns completing the rank. The integer $g+h$ is at most $\lfloor3.0311n\rfloor$, so padding applies. This argument makes no finite success claim at $n=571$.
+
+\head{Replay and status}
+Run \texttt{python3 crosscheck.py} with assertions enabled. The log records bounds in units of $10^{-10}$. Two controls loosen the estimates until each of the two margin tests fails in turn. This AI-generated note checks only the refinement in \emph{Pivot} (Field v0.4). The argument awaits expert review.
+\end{document}

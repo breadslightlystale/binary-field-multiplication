@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,geometry,hyperref}
+\geometry{left=24mm,right=24mm,top=25mm,bottom=23mm,headheight=16pt}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{sea}{HTML}{00695F}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Above three ANDs per output bit for binary field multiplication},pdfauthor={Independent AI research experiment}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{sea}BOOLEAN CIRCUIT COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Field v0.4 / Pivot\quad /\quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}AI-generated draft\quad /\quad Independent review requested}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\page}[1]{\clearpage{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\wt}{wt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\an}{\operatorname{Ann}}
+\newcommand{\ext}{\bigwedge\nolimits^2}
+\newcommand{\mc}{\mathsf L}
+\newcommand{\finishproof}{\hfill$\square$}
+\hypersetup{pdfsubject={Independent AI research draft. Original work under CC0 1.0.}}
+\begin{document}
+
+\newcommand{\ch}{\chi}
+\newcommand{\Pp}{\mathbb P}
+{\huge\sffamily\bfseries\color{ink}Above three ANDs per output bit\\[3pt]for binary field multiplication\par}
+\medskip
+{\large\sffamily\color{sea}A Fourier argument for unrestricted XOR--AND circuits\par}
+\par\smallskip
+{\small\sffamily\color{ink}ChatGPT 6.3 Astra\enspace $\cdot$\enspace Lead AI research system\quad /\quad Independent project\par}
+\medskip
+
+\lab{Model}A circuit on binary inputs may form arbitrary affine combinations of the inputs and previous gate values at no cost. We count two-input AND gates. Gates may be reused freely and may compute functions of any degree. Write $\mc(F)$ for the minimum number needed to return every bit of $F$ correctly on every input. All bases for finite fields are binary linear bases.
+
+\head{Theorem 1 \quad Exact computation and success probability}
+Let $M_n$ be the product of two elements of $\mathbb F_{2^n}$. For all sufficiently large $n$,
+\[
+ \boxed{\displaystyle\mc(M_n)>3.0311\,n.}
+\]
+Moreover, any circuit $C$ with at most $3.031\,n$ AND gates satisfies
+\[
+ \Pp_{x,y}\{C(x,y)=xy\}\le 2^{-n/20000}
+\]
+for independent uniform inputs. Success requires the whole answer to be correct. Both conclusions hold for any $n$-output map on $2n$ bits whose nonzero output combinations are bent, including maps of degree greater than two.
+
+\lab{Finite example}A separate integer calculation gives $\mc(M_{571})\ge 1{,}719$. The asymptotic coefficient does not provide a finite bound by substitution. Page 7 gives the parameters needed to check the example.
+
+\head{How the proof works}
+Give each gate a formal output bit and record the error in its defining equation. A correct execution has zero error. A Fourier expansion bounds the mass at zero by a sum over masks generated in reverse gate order. A chosen set of $n$ mask positions stays jointly uniform for \emph{every} choice of the auxiliary bits. Using different Hamming weights on these positions and on the other gates is enough to exceed three. A further weighting by squared Krawtchouk polynomials strengthens the estimate.
+
+\lab{Reading guide}Pages 2--4 give the simpler $3.0118$ proof. Pages 5--6 give the refinement and the success guarantee. Page 8 gives a second application to maps with $n$ inputs and $n$ outputs. The multiplication proof is self-contained and uses no arithmetic complexity assumption.
+
+\lab{Status}Independent AI research draft for review. There is no claim of a superlinear bound, a faster implementation, or a result on square matrix multiplication. No external specialist or proof assistant has verified this argument.
+
+\head{What changed from the earlier approach}
+The separate \emph{Mean} argument measures ranks of quadratic forms. Here the target enters through the largest correlation of an output combination with an affine function. This makes it possible to study erroneous circuits and nonquadratic targets with the same inequality.
+
+\page{1\quad Formal gate values and their errors}
+All logarithms are binary. Write $\ch(t)=(-1)^t$ for a bit $t$, and use the binary dot product. For a target $F:\F^d\to\F^n$ define its largest normalised nontrivial Walsh coefficient by
+\[
+ \beta=\max_{\lambda\in\F^n\setminus\{0\},\,v\in\F^d}
+      \left|\E_x\ch(\lambda\cdot F(x)+v\cdot x)\right|.
+\]
+Adding a constant inside the character leaves the absolute value unchanged. The bent case here has $d=2n$ and every such absolute value equal to $2^{-n}$.
+
+\lab{Field multiplication}Given a nonzero binary linear form $\ell$ on the field, $x\mapsto (y\mapsto\ell(xy))$ is a linear isomorphism to the dual. It is injective because multiplication by every nonzero $x$ is onto. In the signed average for $\ell(xy)+u(x)+v(y)$, averaging first over $y$ kills every term except the unique $x$ for which $\ell(x\,\cdot)=v$. This gives absolute value $2^{-n}$.
+
+\head{The conditional distribution}
+Let $g$ be the AND count. Write $z\in\F^g$ for independent formal gate coordinates in chronological order. Gate $i$ has operand pair
+\[
+       (s_i,t_i)^{\mathsf T}=A_i x+D_i z+c_i,\qquad P_i(x,z)=s_i t_i.
+\]
+Both rows of $D_i$ vanish in columns $i,\ldots,g$. The circuit reads out $L(x)+Mz$ with $L$ affine. For any fixed $x$, the error map $z\mapsto e=z+P(x,z)$ is a bijection. Indeed given $e$ we can recover $z_i=e_i+P_i(x,z)$ in order. The actual execution has $e=0$.
+
+First suppose $\rk M=n$ and put $m=g-n$. This rank is automatic for exact computation when $\beta<1$, since any nonzero left kernel vector would yield an affine output combination. For uniform independent $x,z$ let
+\[
+       E=\{Mz=F(x)+L(x)\},\qquad p=\Pp_x\{C(x)=F(x)\}.
+\]
+Then $\Pp(E)=2^{-n}$ and $\Pp(E,e=0)=2^{-g}p$. Define $W(w)=\E[\ch(w\cdot e)\mid E]$. For any distribution $\mu$ on gate masks whose transform $\widehat\mu(e)=\sum_w\mu(w)\ch(w\cdot e)$ is everywhere nonnegative,
+\[
+       \sum_w\mu(w)W(w)=\E[\widehat\mu(e)\mid E]\ge p\,2^{-m}.       \tag{1}
+\]
+This retains just the atom at zero, where $\widehat\mu(0)=1$. Individual $W(w)$ can have either sign.
+
+\head{If the output matrix is deficient}
+For $\rk M=n-h$, success implies $F(x)+L(x)\in\im M$. Expanding the indicator by the $2^h$ characters in $\ker M^{\mathsf T}$ gives
+\[
+       p\le 2^{-h}+(1-2^{-h})\beta.                                \tag{2}
+\]
+Alternatively, append $h$ AND gates that always return zero, choosing their readout columns to complete the rank. This preserves $p$ and costs exactly $h$ extra gates.
+
+\page{2\quad The reverse pivots}
+\lab{Lemma 1}Assume $\rk M=n$. Take independent uniform $\lambda\in\F^n$ and $u_i\in\F^2$ for all gates. Define a random gate mask by solving
+\[
+      w=M^{\mathsf T}\lambda+\sum_{i=1}^g w_i D_i^{\mathsf T}u_i . \tag{3}
+\]
+The solution is unique, since position $j$ on the right uses only $w_i$ with $i>j$. Write $\pi(w)$ for its probability. For $w\ne0$,
+\[
+                 |W(w)|\le 2^n\beta\,2^{\wt(w)}\pi(w).            \tag{4}
+\]
+There exists a set $J$ of $n$ positions, depending only on $M$, for which $\pi$ projects to the uniform distribution. Moreover $w_J=0$ forces $w=0$ on the support of $\pi$.
+
+\head{Expansion of an active gate}
+Expanding the indicator of $E$ and cancelling its probability gives the unnormalised sum
+\[
+ W(w)=\sum_{\lambda\in\F^n}\E_{x,z}
+ \ch\big(\lambda\cdot(F(x)+L(x)+Mz)+w\cdot(z+P(x,z))\big).
+\]
+When $w\ne0$ the $\lambda=0$ term is zero because $e$ is uniform for each fixed $x$ before conditioning. For other $\lambda$, expand each active gate using
+\[
+       \ch(st)=2\E_{a,b\in\F}\ch(ab+as+bt).
+\]
+Averaging over $b$ retains exactly $a=t$, proving the identity. Assign independent labels $u_i=(a,b)^{\mathsf T}$, including unused labels at inactive gates. At fixed $w,\lambda,u$, the coefficient of $z$ in the exponent is the difference of the two sides of (3). Averaging over $z$ gives zero unless (3) holds. The remaining exponent is $\lambda\cdot F(x)$ plus an affine form and its signed average has magnitude at most $\beta$. The expansion costs $2^{\wt(w)}$. Summing the surviving label probabilities over $\lambda$ costs at most $2^n\pi(w)$, giving (4).
+
+\head{The positions that stay uniform}
+Scan columns of $M$ from right to left, retaining a column whenever it increases the span. Let $J$ be the retained positions and $I$ their complement. Fix the entire label vector. The map $\lambda\mapsto w$ is linear. For any $\lambda\ne0$ the last nonzero entry of $M^{\mathsf T}\lambda$ lies in $J$, since $\lambda$ annihilates all later columns. Equation (3) preserves this last nonzero position. Thus $\lambda\mapsto w_J$ has zero kernel and is a bijection. Averaging over labels proves the claim.\finishproof
+
+\lab{Main inequality}Let $\mu_J,\mu_I$ be distributions on the two blocks, each with nonnegative transform. Apply (1) to their product, retain $W(0)=1$, and use (4) with the marginal $\sum_v\pi(u,v)=2^{-n}$ for each fixed pivot word $u$. This gives
+\[
+ \boxed{\displaystyle
+ p\,2^{-m}\le\mu_J(0)\mu_I(0)+\beta
+ \left(\sum_{u\ne0}2^{\wt(u)}\mu_J(u)\right)
+ \max_v\big[2^{\wt(v)}\mu_I(v)\big].}                            \tag{5}
+\]
+No independence of $w_J$ and $w_I$ is needed. For an upper estimate we may include $u=0$ in the sum.
+
+\page{3\quad A short proof that passes three}
+For a block of length $l$ let $S_{l,k}$ be the law of the XOR of two independent uniform words of weight $k$. Its transform is the square of the transform of the sphere law, hence nonnegative. It gives zero mass to odd weights. At a particular word of even weight $h$ its mass is
+\[
+              S_{l,k}(w)=
+       \frac{\binom{h}{h/2}\binom{l-h}{k-h/2}}{\binom{l}{k}^2}.    \tag{6}
+\]
+The first word has $h/2$ ones on the differing positions and the two words share $k-h/2$ other ones. We set inadmissible binomial coefficients to zero.
+
+\head{Two generating functions}
+Choose $\mu_J=S_{n,B}$ and $\mu_I=S_{m,A}$. Put $V=\binom nB\binom mA$. The first term on the right of (5) is $1/V$. On $J$ the weighted count of ordered pairs is the coefficient of $X^BY^B$ in $(1+2X+2Y+XY)^n$, since each differing bit doubles the weight. On $I$, for a fixed difference word of weight $h$, the corresponding weighted count is the coefficient of $X^AY^A$ in $(2X+2Y)^h(1+XY)^{m-h}$. Every coefficient is nonnegative. Substituting $X=Y=s>0$ in the first and $X=Y=t>0$ in the second, with $4t\le1+t^2$, yields
+\[
+       p\le \frac{2^m}{V}+
+       2^m\beta\frac{(1+4s+s^2)^n(1+t^2)^m}{s^{2B}t^{2A}V^2}.      \tag{7}
+\]
+
+\head{Passing to linear rates}
+Use $H(x)=-x\log x-(1-x)\log(1-x)$ with continuous endpoint values. We use
+\[
+    (l+1)^{-1}2^{lH(k/l)}\le\binom lk\le 2^{lH(k/l)}.
+\]
+Indeed the $k$th term in the binomial probability law of parameter $k/l$ is a largest term by the ratio of neighbours, so lies between $1/(l+1)$ and $1$. With $m=\lfloor cn\rfloor$, $B=\lfloor bn\rfloor$, $A=\lfloor am\rfloor$ and $\beta\le 2^{-\gamma n+o(n)}$, put $v=H(b)+cH(a)$. The two terms of (7) are bounded by $2^{-Un+o(n)}$ and $2^{-V' n+o(n)}$ where
+\[
+ \begin{split}
+ U&=v-c,\\
+ V'&=2v+\gamma-c-\log(1+4s+s^2)+2b\log s-c\log(1+t^2)+2ca\log t .
+ \end{split}                                                    \tag{8}
+\]
+Take $\gamma=1$, $c=2.0118$, $b=.06748$, $a=.25742$, $s=.038215$ and $t=.26794919$. The margins satisfy $U>.0000139$ and $V'>.0000153$ by \texttt{pivots.py}. A circuit with at most $3.0118n$ gates can be padded to $n+\lfloor cn\rfloor$ using unused gates. Exact success $p=1$ now contradicts (7) for large $n$.
+
+\lab{Simpler arithmetic}For $3.01$, one may take $(c,b,a)=(804/400,27/400,207/804)$, $s=1/26$, $t=.26794$. Both $2^{-400U}$ and $2^{-400V'}$ are rational and below $9/10$, checked by integer powers in the same script.
+
+\page{4\quad Reweighting the nonpivot block}
+For Theorem 1 put
+\[
+ c=2.0311,\qquad b=.0667,\qquad a=.28307,\qquad r=.00712 .
+\]
+Keep $m=\lfloor cn\rfloor$, $B=\lfloor bn\rfloor$, $A=\lfloor am\rfloor$ and $\mu_J=S_{n,B}$. Put $\nu=S_{m,A}$, $k=\lfloor rm\rfloor$. For $v$ of weight $h$ define the normalised Krawtchouk value
+\[
+ K_j(h)=\binom mj^{-1}\sum_{\wt(y)=j}\ch(y\cdot v),\qquad
+ Z=\sum_v\nu(v)K_k(\wt(v))^2,\qquad
+ \mu_I(v)=\nu(v)K_k(\wt(v))^2/Z .
+\]
+The zero word gives $Z>0$. The square is an average of characters, by taking two independent weight-$k$ words and adding them. Multiplying $\nu$ by it averages translates of $\widehat\nu$ on the transform side. Thus $\widehat{\mu_I}\ge0$. We estimate the change to the maximum in (5) and account for the cost of dividing by $Z$.
+
+\head{The two sphere estimates}
+For $h=qm$ with $\nu(v)>0$, (6) gives $m^{-1}\log\nu(v)=D(q)+o(1)$, where
+\[
+     D(q)=q+(1-q)H\left(\frac{a-q/2}{1-q}\right)-2H(a),
+           \qquad 0\le q\le 2a.
+\]
+All such errors are uniform by the binomial bounds and uniform continuity of $H$ on $[0,1]$, since $2a<1$. On $J$, condition on the first sphere word. The second replaces $tn$ of its ones by zeros and changes $tn$ zeros to ones. Summing over at most $n+1$ choices yields
+\[
+ \begin{split}
+ n^{-1}\log\E_{\mu_J}2^{\wt(u)}&\le J_*+o(1),\\
+ J_*&=\max_{0\le t\le b}
+ \left[bH(t/b)+(1-b)H(t/(1-b))+2t-H(b)\right]<.128337938 .
+ \end{split}
+\]
+Use the tangent of the concave bracket at $t=.065462$. Its derivative is $2+\log((b-t)(1-b-t)/t^2)$.
+
+\head{Lower bound for the normalising factor}
+Choose even $h$ nearest $.382m$. These weights are admissible for all large $m$. Put $u=1-2h/m$ and for $0\le t\le r$ let
+\[
+              \rho_u(t)=\frac{u+\sqrt{u^2-4t(1-t)}}{2(1-t)} .
+\]
+Here $u\to .236$ and $.236^2>4r(1-r)$. The root lies strictly between zero and one for large $m$, and decreases since
+$\rho'_u=(\rho_u^2-1)/(2(1-t)\rho_u-u)<0$.
+
+For these weights $K_0=1$, $K_1=u$, and
+\[
+                (m-j)K_{j+1}=(m-2h)K_j-jK_{j-1}.
+\]
+Indeed, multiply the product of $j$ uniformly sampled distinct signs by the sum of all $m$ signs. An index inside the sample cancels one sign and an outside index adds one. In each case the resulting subset is uniform at its new size.
+
+\page{5\quad Controlling the largest weighted mass}
+For $0\le j<k$, induction gives $K_{j+1}/K_j\ge\rho_u(j/m)>0$. Equality holds at $j=0$. For $j>0$, set $t=j/m$. The map $x\mapsto(u-t/x)/(1-t)$ takes the preceding ratio to the next, increases on positive arguments and fixes $\rho_u(t)$. The preceding ratio is at least $\rho_u((j-1)/m)\ge\rho_u(t)$.
+
+Multiply the ratios, take logs and retain the $\binom mh$ words of this weight in $Z$. The discriminant stays bounded away from zero, so the Riemann sums converge with $u\to .236$. For $q_0=.382$ this gives
+\[
+ \liminf m^{-1}\log Z\ \ge\
+ H(q_0)+D(q_0)+2\int_0^r\log\rho_{.236}(t)\,dt
+ > Z_0=-.033585453 .                                            \tag{9}
+\]
+The numerical lower estimate uses 100 equal right-endpoint rectangles.
+
+\head{Upper bound throughout the weight range}
+Write $q=h/m$ again and $s=.074$. The coefficient of $z^k$ in $(1+z)^{m-h}(1-z)^h$ is $\binom mk K_k(h)$, by expansion. For $q\le .426$ the maximum modulus on $|z|=s$ occurs at $z=s$. Indeed with $t=\cos(\arg z)$, the log modulus per coordinate is
+\[
+ \tfrac{1-q}{2}\log(1+s^2+2st)+\tfrac q2\log(1+s^2-2st).
+\]
+This is concave, with nonnegative derivative at $t=1$ since $q\le1/2-s/(1+s^2)$. Bounding the coefficient by the maximum modulus divided by $s^k$ gives the first bound below. For larger $q$, use $\sum_h\binom mh K_k(h)^2=2^m/\binom mk$, since in the square only equal characters survive summation over $v$. Thus $m^{-1}\log K_k(h)^2\le T(q)+o(1)$, with zero values omitted, for
+\[
+ T(q)=
+ \begin{cases}
+ 2[(1-q)\log(1+s)+q\log(1-s)-r\log s-H(r)] & q\le .426,\\
+ 1-H(q)-H(r) & q>.426 .
+ \end{cases}
+\]
+The supremum of $q+D(q)+T(q)$ is bounded above by $D_0=-.604529218$. In detail, the derivative of $q+D(q)$ is $2+\frac12\log(v(1-v))$ for $v=(a-q/2)/(1-q)$, decreasing in $q$. On $[0,.426]$ use the tangent of the entire expression at $.41371$. Divide $[.426,2a]$ into 40 equal pieces and use the second formula for $T$. On each piece replace $q+D(q)$ by its midpoint tangent. The result is convex and bounded by its endpoint maximum.
+
+\head{Conclusion of Theorem 1}
+In (5) the two terms after multiplication by $2^m$ have exponents per $n$ at most $-U_*+o(1)$ and $-V_*+o(1)$ respectively, where the rational checks in \texttt{verify.py} give
+\[
+ U_*=H(b)+c(H(a)+Z_0-1)>.0001,\qquad
+ V_*=1-J_*-c(1+D_0-Z_0)>.0001 .
+\]
+Here $\mu_I(0)=1/(\binom mA Z)$ and the weighted maximum in (5) is at most $2^{m(D_0-Z_0+o(1))}$. The errors depend only on the lengths. Padding to $n+m$ excludes exact circuits of size at most $3.0311n$ for large $n$. For $g\le3.031n$, apply (2) if $h\ge .0001n$. Otherwise add $h$ zero gates and pad to $n+m$. Both cases give $p\le 2^{-n/20000}$ eventually.\finishproof
+
+\page{6\quad Finite certificates}
+For an exact bent target, (5) can be checked entirely with integers. On a block of length $l$ choose a random word by giving each word of weight $i$ a relative weight $c_i\ge0$. Take the XOR of two independent such words. Weight its law by $K_k^2$ as on page 5 and renormalise. This still has nonnegative transform. Use $k=0$ for the pivot block. For a fixed word of weight $h$ the resulting probability is $T_h/Z_l$, where
+\[
+ \begin{split}
+ T_h&=\left(\sum_{j=0}^k(-1)^j\binom hj\binom{l-h}{k-j}\right)^2
+          \sum_{i,j}c_i c_j\binom h{(h+i-j)/2}\binom{l-h}{(i+j-h)/2},\\
+ Z_l&=\sum_{h=0}^l\binom lh T_h .
+ \end{split}
+\]
+Use zero for a nonintegral or invalid lower index. For radii $i,j$ the first word has $(h+i-j)/2$ ones on the differing positions. There are $(i+j-h)/2$ shared ones. This proves the second factor. The square uses the unnormalised character sum since the scale cancels.
+
+\head{Reproducing the table}
+On $J$ take weights $(1,3,4,4)$ in order at radii $B,B-1,B-2,B-3$. On $I$ take $(4,10,9,14)$ at $A,A-1,A-2,A-3$. All other weights vanish. With superscripts denoting blocks, the right side of (5) multiplied by $2^m$ is
+\[
+ R=\frac{2^m}{Z_n^J Z_m^I}\left[
+ T_0^JT_0^I+2^{-n}\left(\sum_{h=1}^n\binom nh2^hT_h^J\right)
+             \max_{0\le h\le m}2^hT_h^I\right].
+\]
+If $R<1$, padding rules out every count through $n+m$. The script \texttt{finite.py} verifies each comparison by cross multiplication. The last column gives a lower bound on the minimum.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $m$ & $B$ & $A$ & $k$ & $R$ below & ANDs required\\
+\midrule
+128&249&9&71&1&.935&378\\
+163&320&12&91&2&.963&484\\
+233&462&17&131&3&.975&696\\
+283&563&21&159&4&.999&847\\
+409&818&28&232&5&.914&1,228\\
+571&1,147&40&325&8&.935&1,719\\
+1,024&2,066&72&586&16&.870&3,091\\
+2,048&4,145&139&1,175&30&.923&6,194\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=571$ a single radius in each block gives 1,715 with $(m,B,A,k)=(1143,41,324,9)$. Two radii with weights $(1,2)$ on each block give 1,718 with $(1146,41,325,9)$. With four radii, increasing $m$ in the table by one while holding the other parameters fixed gives $R>1$. This last test is inconclusive about the existence of a 1,719-gate circuit.
+
+\page{7\quad A second application and review notes}
+\lab{Theorem 2}For any family with $n$ output bits and $\beta\le 2^{-n/2+o(n)}$,
+\[
+                    \mc(F)>2.03144\,n
+\]
+for all sufficiently large $n$. In (8) take $\gamma=1/2$, $c=1.03144$, $b=.0303602$, $a=.24906214$, $s=.016029$, $t=.26794919$. Both margins exceed $.000003$ by \texttt{pivots.py}. Padding again rules out exact success.\finishproof
+
+\head{Examples with a single field input}
+Write $\mathrm{Tr}(x)=\sum_{i=0}^{n-1} x^{2^i}$ for the absolute trace. Its values are binary since squaring preserves the sum. The nonzero polynomial has degree less than $2^n$, so the trace takes value one somewhere. Thus every binary linear form has the form $\mathrm{Tr}(\lambda x)$ by the same injectivity argument as on page 2.
+
+\lab{Cubing}For $\lambda\ne0$ let $Q(x)=\mathrm{Tr}(\lambda x^3)$. The polar $Q(x+u)+Q(x)+Q(u)$ is $\mathrm{Tr}((\lambda u^2+(\lambda u)^{2^{n-1}})x)$ by trace invariance under squaring. Its coefficient vanishes only if $\lambda^2u^4+\lambda u=0$, with at most four solutions. Squaring any affine-corrected signed average of $Q$ and using independent $x,x+u$ shows its square is at most $4/2^n$, since averaging over $x$ kills every other $u$. Hence Theorem 2 applies. The defining Walsh bound for almost bent maps in odd dimension also suffices directly.
+
+\lab{Inversion}Set $F(0)=0$ and $F(x)=x^{-1}$ elsewhere. The unnormalised signed sum is
+\[
+             1+\sum_{x\ne0}\ch\big(\mathrm{Tr}(a x+\lambda/x)\big),\qquad \lambda\ne0.
+\]
+It vanishes for $a=0$ by permutation. For $a\ne0$ the classical Weil bound for Kloosterman sums [2] bounds the sum after the initial one by $2\sqrt{2^n}$ in absolute value. Dividing by $2^n$ proves the required hypothesis. This example alone invokes the external estimate. The asymptotic proof gives no specific eight-bit S-box bound.
+
+\head{Context and checks}
+Boyar and Find [1] obtain coefficients $3.52$ for bent maps and $2.32$ for almost bent maps in their restricted circuit setting. Here later ANDs may use arbitrary earlier AND values. The earlier project draft \emph{Mean}, Theorem 2, proposed $3n-\lfloor\log n\rfloor-2$ for the field product. The proof above is independent of it. No priority claim is made.
+
+The checks cover 15 constructed circuits with cubic outputs and 45 circuits tested for partial agreement. A control shows that taking an arbitrary column basis can invalidate the uniformity step on page 3. These checks cannot certify a proof over all circuit sizes. Separate AI reviews found no gap in the core argument. The coordinator has no background in mathematics and has not verified the proofs. This independent experiment is not an OpenAI publication.
+
+{\small
+[1] J. Boyar and M. G. Find, \emph{Multiplicative Complexity of Vector Valued Boolean Functions}, \href{https://arxiv.org/pdf/1407.6169}{arXiv:1407.6169v3}, Corollaries 1--2.
+
+[2] M. Winger, \href{https://people.math.ethz.ch/~pinkri/Theses/2020-Bachelor-Moritz-Winger.pdf}{\emph{A Proof of Weil's Bound on General Character Sums}}, Theorem 5.1.
+}
+\end{document}

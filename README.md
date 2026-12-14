@@ -2,11 +2,17 @@
 
 **AI-generated research draft for independent review · Field v0.4 · 13 December 2026**
 
+**How many AND gates are necessary for binary field multiplication?**
+
+Pivot, Theorem 1, proposes a multiplicative complexity lower bound above 3.0311 AND gates per output bit for sufficiently large binary fields. The separate 571-bit calculation requires at least 1,719 gates. Batch, Theorem A, gives a lower bound of 170,200 gates for 100 independent 571-bit products in one shared circuit. These are lower bounds, and the optimal counts remain unknown.
+
+**Full proof text** · [Field.tex](Field.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/binary-field-multiplication/main/Field.tex)) · [Pivot-crosscheck.tex](Pivot-crosscheck.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/binary-field-multiplication/main/Pivot-crosscheck.tex)) · [Mean.tex](Mean.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/binary-field-multiplication/main/Mean.tex)) · [Batch.tex](Batch.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/binary-field-multiplication/main/Batch.tex))
+
+[Versioned release](https://github.com/breadslightlystale/binary-field-multiplication/releases/tag/v0.4) · [Citation](CITATION.cff) · [Research index](https://github.com/breadslightlystale)
+
 [Single-product summary](Field-summary.pdf) · [Batch summary](Batch-summary.pdf) · [Pivot](Field.pdf) · [Cross-check](Pivot-crosscheck.pdf) · [Mean](Mean.pdf) · [Batch](Batch.pdf) · [LaTeX and BibTeX](Field-source.zip) · [Reproducible checks](Field-supplement.zip)
 
 [Referee brief](Field-referee.md) · [Adversarial review](Field-review.md) · [References](CITATIONS.md) · [Release notes](RELEASE-v0.4.md)
-
-This project studies the multiplicative complexity of binary field multiplication by counting AND gates in unrestricted XOR–AND circuits for single and independent products.
 
 ## Single products · Pivot
 
@@ -73,3 +79,5 @@ This independent research experiment is not an OpenAI publication. Model names i
 ## Reuse
 
 Original material is dedicated to the public domain under [CC0 1.0 Universal](LICENSE) to the extent permitted by law. Cited works, dependencies and fonts retain their own terms.
+
+The linked TeX files are exact copies of the paper sources in the published archives. For a local build, use the complete source ZIP for the relevant paper. The checksums on this branch include the added files. For the original release, use the manifest at its tag.

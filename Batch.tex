@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,geometry,hyperref}
+\geometry{left=24mm,right=24mm,top=25mm,bottom=23mm,headheight=16pt}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{sea}{HTML}{00695F}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Independent binary field products in a shared circuit},pdfauthor={Independent AI research experiment}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{sea}BOOLEAN CIRCUIT COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Field v0.4 / Batch\quad /\quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}AI-generated draft\quad /\quad Independent review requested}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\page}[1]{\clearpage{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\wt}{wt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\an}{\operatorname{Ann}}
+\newcommand{\ext}{\bigwedge\nolimits^2}
+\newcommand{\mc}{\mathsf L}
+\newcommand{\finishproof}{\hfill$\square$}
+\hypersetup{pdfsubject={Independent AI research draft. Original work under CC0 1.0.}}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Independent binary field products\\[3pt]in a shared circuit\par}
+\medskip
+{\large\sffamily\color{sea}A proposed extension of the mean polar-rank argument\par}
+\par\smallskip
+{\small\sffamily\color{ink}ChatGPT 6.3 Astra\enspace $\cdot$\enspace Lead AI research system\quad /\quad Independent project\par}
+\medskip
+
+A single Boolean circuit receives $t$ independent pairs of field elements and must return every product separately. The circuit may mix all inputs, reuse any earlier AND signal and use intermediate functions of arbitrary degree. We count two-input ANDs. XOR, constants and fan-out are free. Write $\mc$ for the minimum count.
+
+\head{Theorem A \quad An additive lower bound}
+For any positive integers $n_1,\ldots,n_t$, let $M_n$ denote multiplication in $\mathbb F_{2^n}$ in any binary basis. The proposed inequality is
+\[
+ \boxed{\displaystyle
+ \mc(M_{n_1},\ldots,M_{n_t})\ \ge\ 
+ \sum_{j=1}^t\big(3n_j-\lfloor\log_2 n_j\rfloor-2\big).}
+\]
+There is no restriction on how fast $t$ grows. In particular, even the infimum of the cost per product over all batch sizes satisfies the same lower bound as one product in the earlier argument.
+
+For example, 100 independent multiplications of 571-bit field elements require at least 170,200 ANDs by this estimate. Using Theorem 2 of \emph{Mean} once and its Theorem 3 for the other 99 products gives 114,760. Starting with \emph{Pivot} instead gives $1{,}719+99\cdot1{,}142=114{,}777$. Both numbers are floors on the cost. The actual minimum could be higher.
+
+\head{Theorem B \quad Square-free binary polynomial moduli}
+Let $f\in\F[T]$ be square-free of degree $N>0$. Multiplication in $\F[T]/(f)$ requires at least $(3-o(1))N$ ANDs as $N\to\infty$, uniformly in $f$. This includes binary cyclic convolution of every odd length. Page 5 gives the finite form and the scope of this implication.
+
+\head{Status and dependencies}
+This is an AI-generated candidate proof. It relies on equation (11) in \emph{Mean polar rank in unrestricted XOR--AND circuits} (\emph{Mean}, p. 9). It adapts the idea of scanning gate positions from the project's \emph{A coefficient of three for unrestricted binary matrix multiplication} (\emph{Three}, Section 7). No matrix rank lower bound is used. The scan is proved here. The only earlier proof needed is in \emph{Mean}.
+
+The claim is additivity of a specific lower bound. Equality of optimal costs for general field products remains open in this argument. The inputs belonging to distinct jobs must be disjoint.
+
+\page{1\quad A relative rank bound for a circuit prefix}
+Normalise each AND gate to have constant-free operands, propagating affine corrections in chronological order. For a circuit or prefix $D$ with $g$ gates on a binary space $V$, let $W=V^*\oplus\langle h_1,\ldots,h_g\rangle$ contain one formal output coordinate per gate. Let $a_i,b_i$ denote its wired operands in the inputs and earlier coordinates. Define
+\[
+ L_i=\langle h_i,a_i,b_i\rangle,\qquad
+ \delta_V=\max_{S\subseteq[g]}\left(2|S|-\dim\sum_{i\in S}L_i\right),\qquad
+ \tau_V(D)=g-\delta_V.
+\]
+The empty set is included. Appending one gate increases $\tau$ by at most one since the old sets are still available. The value is nonnegative since the $h_i$ are independent. When restricting to $Y\le V$ we project input forms to $Y^*$ and retain every formal gate, including redundant ones.
+
+\lab{Selection interpretation}The maximum size of an independent family of forms chosen from the $L_i$, at most two per gate, is $2g-\delta_V=g+\tau_V(D)$. Moreover one may take at least one from each gate. Every selection obeys the upper bound by counting inside a maximising set and outside it.
+
+For attainment start with counts $r_i=1$, feasible since $\sum_{i\in S}r_i\le\dim\sum_{i\in S} L_i$. Increase counts individually to two while feasible. At termination every remaining single belongs to an equality set. These sets are closed under union by dimension submodularity. Their union $S$ has equality, with all outside counts two. Thus $2g-\sum_i r_i=2|S|-\dim\sum_{i\in S}L_i\le\delta_V$. Independent representatives exist by the criterion in \emph{Mean}, p. 4, applied to $r_i$ copies of a basis of $L_i$.
+
+\head{Lemma 1 \quad What is lost when inputs are removed}
+Suppose $V=X\oplus Y$. An affine readout of $D$ computes a list $F$ of quadratics in $x$ alone, possibly plus affine functions of both inputs. Write $B_q(u,v)=q(u+v)+q(u)+q(v)+q(0)$. For a uniform mask $\lambda$, including zero,
+\[
+      \tau_V(D)-\tau_Y(D)\ \ge\ \E_\lambda\rk B_{\lambda\cdot F}.             \tag{1}
+\]
+It is essential that the readout be independent of $y$ after affine adjustments. For example $(x_1+y_1)x_2+y_1(x_2+y_2)=x_1x_2+y_1y_2$. Both values of $\tau$ are two. Counting the $x$ component alone here would incorrectly require a drop of one.
+
+\page{2\quad Proof of the relative bound}
+Subtract the affine adjustments first. Put $s=\tau_Y(D)$. We will obtain a circuit $D'$ on $X$ with $g-s$ gates computing $F$, and show
+\[
+                        \tau_X(D')+s\le\tau_V(D).                  \tag{2}
+\]
+For the first step we recall the construction of \emph{Mean}, Sections 9--10. The extra assertion (2) is what allows repeated applications.
+
+\lab{Change the gate coordinates}Apply the selection on page 2 to the wiring restricted to $Y$. It has $s$ double choices and $g-s$ singles. Expand the nonzero wedge of the selection. Each single can use $h_i,h_i+a_i,h_i+b_i$. For each double, the wedges of the following pairs span the exterior square of its gate space, by direct expansion.
+\[
+ (h_i,a_i),\qquad (h_i,b_i),\qquad(h_i+a_i,a_i+b_i).
+\]
+Some term stays nonzero. Implement it on the full circuit. The Boolean identities $h_i+a_i=a_i(a_i+b_i)$ and $h_i+b_i=(a_i+b_i)b_i$ permit the chosen first member as new gate output $h_i'$. Propagate the changes in order. The change is triangular and preserves every triple span. In the quotient by all $h_i'$ the $s$ chosen operands have independent direct $Y$ parts.
+
+\lab{Remove $s$ gates}In the changed wiring choose a selection of $s$ independent direct $Y$ parts, at most one operand per gate, with lexicographically earliest index list. A larger selection would exceed the maximum on $Y$ after adjoining all $h'_i$. At a skipped index both direct $Y$ parts lie in the span of earlier selections. Otherwise an outside vector can be added if independent of all selections, or can replace a later vector with a nonzero coefficient in its expansion.
+
+Use the selected parts as coordinates on $Y$ and put complements zero. At each selected gate assign its coordinate to cancel that operand's $X$ and earlier signal terms. Its output is zero. At a skipped gate the needed coordinates are already determined. Spend one AND there. This constructs $y(x)$ chronologically and preserves the readout since it equals $F(x)$ for every $y$.
+
+\lab{Lift the residual selection}These substitutions define a linear map from the original formal forms to the forms of $D'$, leaving surviving signals formal. The $2s$ forms consisting of each removed signal $h_i'$ and its cancelled operand lie in the kernel. They are independent. In the new formal coordinates, taking direct $Y$ parts of any relation first kills the operand coefficients. The distinct $h_i'$ then force the rest to vanish. Each surviving triple maps onto its new triple. Lift a maximum selection from $D'$ within these triples and adjoin the kernel pairs. The union is independent with at most two per original gate. Therefore
+\[
+ 2s+(g-s)+\tau_X(D')\le g+\tau_V(D).
+\]
+This proves (2). Apply \emph{Mean}, equation (11), to $D'$ to obtain (1).\finishproof
+
+\page{3\quad Which groups can be charged together?}
+We prove a slightly more general version. Job $j$ returns $m_j\ge1$ quadratics on its own input block. Suppose every nonzero mask has rank at least an integer $R_j\ge2$. Set
+\[
+ d_j=\min(m_j,\lfloor\log_2 R_j\rfloor),\qquad
+ b_j=\lceil R_j(1-2^{-d_j})\rceil .
+\]
+We claim a joint lower bound of $\sum_j(m_j-d_j+b_j)$. For a field product, the polar of a nonzero component $f(xy)$ is $f(xy'+x'y)$. Its radical is zero by field invertibility. Thus $m_j=n_j$, $R_j=2n_j$, $d_j=1+\lfloor\log_2 n_j\rfloor$ and $b_j=2n_j-1$, giving Theorem A.
+
+\lab{Masks}We keep a space $S$ of available output masks on the surviving jobs. For any subset $A$ of those jobs let $S[A]$ be its subspace of masks supported entirely in $A$. Write $d(A)=\sum_{j\in A}d_j$. Maintain
+\[
+                         \dim S[A]\le d(A)\quad\text{for all }A.          \tag{3}
+\]
+Start with zero. Before admitting a new independent vector require strict inequality for every nonempty $A$. Adjoining one vector increases each dimension by at most one. Whenever equality holds for a nonempty set, choose an inclusion-minimal such $A$. Remove its jobs by setting their inputs to zero and project $S$ onto the surviving jobs. For any set $B$ of survivors the new supported dimension is
+\[
+             \dim S[A\cup B]-\dim S[A]\le d(B).
+\]
+This follows by taking the preimage of the projected supported space. Hence (3) persists. Repeat removals until all nonempty inequalities are strict.
+
+\lab{Why separate rounding works}At removal a basis of $U=S[A]$ gives pure quadratic readouts in those jobs, modulo affines. Apply Lemma 1 to this list with $X$ the inputs of $A$ and $Y$ all other surviving inputs. For $j\in A$ its projection dimension is
+\[
+               p_j=\dim U-\dim S[A\setminus\{j\}].
+\]
+It is $d_j$ for a singleton. For $|A|>1$ minimality gives $p_j\ge d_j+1$. A uniform mask on $U$ therefore has mean rank at least $\sum_{j\in A}R_j(1-2^{-p_j})$ by block diagonality. For a singleton Lemma 1 and integrality give a drop of at least $b_j$. For a larger set each $d_j<m_j$, so $R_j/2^{d_j+1}<1$ and $b_j=R_j-1$. Each term alone exceeds $b_j$. Thus every removal decreases $\tau$ by at least $\sum_{j\in A} b_j$, without rounding individual summands upwards.
+
+\page{4\quad The gate count and polynomial products}
+\lab{Marking}Normalise the target quadratics to vanish at zero. All $M=\sum_j m_j$ target coordinates are independent modulo affine functions, by the rank assumption and disjoint inputs. In the original circuit mark a gate when the dimension of the available target space modulo affine functions increases. Each gate adds at most one dimension. Record one newly available mask at every such increase. The $M$ recorded masks form a basis. At each mark $i$ the corresponding answer has an expression $h_i+\ell_i$, where $\ell_i$ is linear in the inputs and earlier signals. The coefficient of $h_i$ must be one.
+
+\lab{Scan}Keep every unmarked gate, substituting earlier expressions. At a mark project its mask to the current jobs. If already in $S$, its answer is an available readout. Use $h_i=\text{answer}+\ell_i$ to bypass the gate. Otherwise keep the gate, adjoin its projected mask to $S$ and perform the removals on page 4. Input restrictions keep all earlier gates and simply restrict their operands. Prior expressions remain correct. The temporary circuit in Lemma 1 serves only to measure the drop and is never inserted into the scan.
+
+At exhaustion $S$ spans all surviving masks, since the recorded basis has been processed and projection preserves span. No job survives by strictness in (3). Each kept mark added one dimension and each removal lost exactly $d(A)$. Thus exactly $\sum_j d_j$ marks were kept. Starting from zero, $\tau$ rose by at most one per kept gate and is nonnegative at the end. The drops on page 4 imply
+\[
+                     g-M+\sum_j d_j\ \ge\ \sum_j b_j.
+\]
+This proves the general claim and Theorem A.\finishproof
+
+\head{Polynomial application}
+For square-free $f$ with irreducible factor degrees $n_j$, reduction to the factors is a binary linear isomorphism by the Chinese remainder theorem. Its inverse is free as well. Theorem A gives
+\[
+                  \mc(\text{product modulo }f)\ge
+                  3N-\sum_j(\lfloor\log_2 n_j\rfloor+2).
+\]
+For fixed $D$ there are fewer than $2^D$ monic binary polynomials of positive degree below $D$. Their total contribution to the loss is bounded in terms of $D$. Larger degrees cost at most $N\sup_{k\ge D}(\log_2 k+2)/k$ in total. Divide by $N$, let $N$ grow and then take $D\to\infty$.
+
+For odd $N$, $T^N+1$ is coprime to its derivative $T^{N-1}$. Its product is cyclic convolution. This proves Theorem B. Even lengths have repeated factors and are outside this deduction.\finishproof
+
+\page{5\quad Checks and scope}
+\head{Numerical consequences of Theorem A}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Bits per factor & Products & One prefix plus companions & Theorem A\\
+\midrule
+8&16&259&304\\
+128&1,024&262,263&384,000\\
+571&100&114,760&170,200\\
+571&1,024&1,169,968&1,742,848\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column uses \emph{Mean}, Theorem 2, for one product, plus $\lceil 2n(1-2^{-n})\rceil$ for each additional product by its Theorem 3. That column illustrates one use of the earlier argument. It is not a claim about the best prior literature.
+
+\head{A small check of the polynomial application}
+At length seven we have $T^7+1=(T+1)(T^3+T+1)(T^3+T^2+1)$. The factors give a lower bound of $1+6+6=13$. It is attained. For a cubic factor compute the three diagonal products $a_i b_i$ and the three products $(a_i+a_j)(b_i+b_j)$ for $i<j$. These recover the unreduced product by XOR, after which reduction is linear. This small case also follows by repeated integer rounding in \emph{Mean}, Theorem 3.
+
+\head{What was tested}
+The checks compare both $\tau$ values directly against pure readouts for 17,024 small circuit presentations. They test the mask scan on 20,561 ordered bases including 321 joint removals. A further 112 runs on two families of small quadratic circuits verify 832 prefixes, including the substitution of 75 bypassed gate values used later. The tests compare two counts of factor degrees at all odd lengths through 1,023 and check the length-seven construction on every input. Controls expose a mixed-output error, a rounding error and the repeated-factor obstruction. The checks cover finite examples only.
+
+\head{Limits and provenance}
+This proof gives coefficient three per product. The stronger single-product estimate in \emph{Pivot} does not follow for batches here. It gives no such bound for returning only the sum of the products or for products with a common operand. No general direct-sum equality or priority is claimed.
+
+Independent AI research experiment. The coordinator has no mathematical background and has not checked the argument. This follow-up has had no independent specialist or formal verification. It is not an OpenAI publication.
+\end{document}
